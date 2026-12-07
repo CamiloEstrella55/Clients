@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Felicia's Exotic Spa</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  /* Felicia's Exotic Spa, Wismar Street, Linden.
+     Direction taken from their own words: "exotic" and "we treat you like royalty".
+     Deep forest green, antique gold, warm cream. Calm rather than loud.
+     Layout: three doors at the top, because the spa, the product line and the
+     training school are three different visitors arriving at one page. */
+  :root{
+    --cream:#F8F4EB;
+    --cream-2:#F1EADC;
+    --ink:#1E2A24;
+    --ink-2:#5E6B63;
+    --forest:#22402F;
+    --forest-2:#2E5641;
+    --gold:#B08D2E;
+    --gold-2:#8F7020;
+    --line:rgba(30,42,36,.13);
+    --display:"Cormorant Garamond",Georgia,serif;
+    --body:"Jost","Helvetica Neue",Arial,sans-serif;
+    color-scheme:light;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0}
+  body{background:var(--cream);color:var(--ink);font-family:var(--body);font-size:16.5px;line-height:1.65;font-weight:300;-webkit-font-smoothing:antialiased}
+  .wrap{width:100%;max-width:1080px;margin:0 auto;padding:0 20px}
+  h1,h2,h3{font-family:var(--display);margin:0;font-weight:500;text-wrap:balance;letter-spacing:.005em}
+  a{color:var(--gold-2)}
+
+  .flag{background:var(--forest);color:var(--cream);font-size:13px;padding:9px 20px;text-align:center;font-weight:400}
+  .flag strong{color:#E3C76B;font-weight:600}
+
+  header{position:sticky;top:0;z-index:40;background:rgba(248,244,235,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  .bar{display:flex;align-items:center;gap:16px;min-height:66px}
+  .mark{font-family:var(--display);font-size:22px;font-weight:600;color:var(--forest);text-decoration:none;line-height:1.1}
+  .mark span{display:block;font-family:var(--body);font-size:9.5px;letter-spacing:.26em;text-transform:uppercase;color:var(--gold-2);font-weight:500;margin-top:2px}
+  nav{margin-left:auto;display:flex;align-items:center;gap:24px}
+  nav a{color:var(--ink);text-decoration:none;font-size:14.5px;font-weight:400}
+  nav a:hover{color:var(--gold-2)}
+  .btn{display:inline-block;background:var(--forest);color:var(--cream);border:0;font:500 14.5px/1 var(--body);
+       padding:14px 24px;border-radius:2px;text-decoration:none;cursor:pointer;letter-spacing:.04em}
+  .btn:hover{background:var(--forest-2)}
+  .btn.gold{background:var(--gold);color:#241B06}
+  .btn.gold:hover{background:var(--gold-2);color:var(--cream)}
+  .btn.line{background:transparent;color:var(--forest);border:1px solid var(--forest)}
+  .btn.line:hover{background:var(--forest);color:var(--cream)}
+  :focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+
+  .hero{padding:62px 0 20px}
+  .hero .eyebrow{font-size:11.5px;letter-spacing:.28em;text-transform:uppercase;color:var(--gold-2);font-weight:500;margin:0 0 18px}
+  .hero h1{font-size:clamp(40px,6.4vw,70px);line-height:1.04;color:var(--forest)}
+  .hero h1 em{font-style:italic;color:var(--gold-2)}
+  .hero p{font-size:18px;max-width:50ch;margin:20px 0 28px;color:var(--ink-2)}
+  .cta{display:flex;gap:12px;flex-wrap:wrap}
+
+  /* three doors */
+  .doors{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;padding:40px 0 10px}
+  .door{background:#fff;border:1px solid var(--line);border-top:3px solid var(--gold);padding:26px 22px;display:flex;flex-direction:column;gap:10px}
+  .door .num{font-family:var(--display);font-size:13px;letter-spacing:.2em;color:var(--gold-2)}
+  .door h3{font-size:24px;color:var(--forest)}
+  .door p{margin:0;font-size:14.5px;color:var(--ink-2);flex:1}
+  .door a{font-size:14px;font-weight:500;text-decoration:none;color:var(--forest);border-bottom:1px solid var(--gold);align-self:flex-start;padding-bottom:2px}
+
+  section{padding:56px 0;border-top:1px solid var(--line)}
+  .sec-head{margin-bottom:10px}
+  .sec-head .eyebrow{font-size:11.5px;letter-spacing:.28em;text-transform:uppercase;color:var(--gold-2);font-weight:500;margin:0 0 10px}
+  .sec-head h2{font-size:clamp(30px,4.4vw,42px);color:var(--forest)}
+  .sec-head p{margin:10px 0 0;color:var(--ink-2);max-width:58ch;font-size:15.5px}
+  .note{background:var(--cream-2);border:1px solid var(--line);border-left:3px solid var(--gold);padding:13px 16px;font-size:14px;color:var(--ink-2);margin:20px 0 26px}
+
+  .list{display:grid;grid-template-columns:1fr 1fr;gap:0 44px;margin-top:26px}
+  .item{display:flex;align-items:baseline;gap:14px;padding:15px 0;border-bottom:1px solid var(--line)}
+  .item .nm{font-family:var(--display);font-size:20px;color:var(--ink)}
+  .item .dots{flex:1;border-bottom:1px dotted rgba(30,42,36,.3);transform:translateY(-4px)}
+  .item .pr{font-variant-numeric:tabular-nums;font-weight:500;font-size:15px;color:var(--forest);white-space:nowrap}
+  .item small{display:block;font-size:13px;color:var(--ink-2);font-weight:300;margin-top:2px}
+
+  .prods{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:26px}
+  .prod{background:#fff;border:1px solid var(--line);padding:20px;display:flex;flex-direction:column;gap:8px}
+  .prod h3{font-size:19px;color:var(--forest)}
+  .prod p{margin:0;font-size:14px;color:var(--ink-2);flex:1}
+  .prod .pr{font-weight:500;color:var(--forest);font-variant-numeric:tabular-nums}
+
+  .course{background:var(--forest);color:var(--cream);padding:30px;display:grid;grid-template-columns:1.3fr 1fr;gap:28px;align-items:center;margin-top:26px}
+  .course h3{font-size:27px;color:#fff;margin-bottom:8px}
+  .course p{margin:0 0 6px;font-size:15px;color:rgba(248,244,235,.82)}
+  .course ul{margin:12px 0 0;padding-left:18px;font-size:14.5px;color:rgba(248,244,235,.82)}
+  .course li::marker{color:#E3C76B}
+  .course .box{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);padding:20px}
+  .course .box b{display:block;font-family:var(--display);font-size:30px;color:#E3C76B}
+
+  form{background:#fff;border:1px solid var(--line);padding:26px;margin-top:26px;display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  form .full{grid-column:1/-1}
+  label{display:block;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-2);font-weight:500;margin-bottom:6px}
+  input,select,textarea{width:100%;font:300 15px/1.5 var(--body);padding:12px;border:1px solid var(--line);background:var(--cream);color:var(--ink);border-radius:2px}
+  .ok{grid-column:1/-1;background:rgba(34,64,47,.07);border:1px solid rgba(34,64,47,.25);padding:14px;font-size:14.5px;color:var(--forest);display:none}
+  .ok.show{display:block}
+  .ok code{display:block;white-space:pre-wrap;font-size:12.5px;margin-top:8px;color:var(--ink)}
+
+  .cols{display:grid;grid-template-columns:repeat(3,1fr);gap:30px}
+  .cols h3{font-size:16px;font-family:var(--body);font-weight:600;margin-bottom:10px;letter-spacing:.02em}
+  .cols p,.cols li{font-size:15px;color:var(--ink-2);margin:0 0 6px}
+  .cols ul{list-style:none;margin:0;padding:0}
+  .hours{display:flex;justify-content:space-between;gap:10px;font-variant-numeric:tabular-nums}
+  footer{padding:30px 0 50px;font-size:13px;color:var(--ink-2)}
+  .foot{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:22px}
+
+  @media (max-width:880px){
+    .doors,.prods,.cols{grid-template-columns:1fr}
+    .list{grid-template-columns:1fr}
+    .course{grid-template-columns:1fr}
+    form{grid-template-columns:1fr}
+    nav a:not(.btn){display:none}
+  }
+  @media (max-width:520px){
+    .mark{font-size:18px}
+    nav a.btn{padding:11px 16px;font-size:13px;white-space:nowrap}
+  }
+  @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<div class="flag">Preview mockup prepared for Felicia's Exotic Spa by <strong>CAEAutomations</strong>. A design proposal, not a live site. Treatment names and prices are placeholders.</div>
+
+<header>
+  <div class="wrap bar">
+    <a class="mark" href="#top">Felicia's Exotic Spa<span>Wismar Street &middot; Linden</span></a>
+    <nav>
+      <a href="#spa">Treatments</a>
+      <a href="#shop">Skincare</a>
+      <a href="#train">Training</a>
+      <a href="#book" class="btn">Book</a>
+    </nav>
+  </div>
+</header>
+
+<div class="hero" id="top">
+  <div class="wrap">
+    <p class="eyebrow">Skin &amp; body care &middot; Linden, Guyana</p>
+    <h1>We treat you<br>like <em>royalty</em>.</h1>
+    <p>Professional skin and body treatments, a natural skincare line you can take home, and training for the people who want to do this themselves.</p>
+    <div class="cta">
+      <a class="btn" href="#book">Book a treatment</a>
+      <a class="btn line" href="#train">See training dates</a>
+    </div>
+  </div>
+</div>
+
+<div class="wrap">
+  <div class="doors">
+    <div class="door">
+      <span class="num">I</span>
+      <h3>The spa</h3>
+      <p>Facials, waxing and body care at Wismar Street. Booked by appointment.</p>
+      <a href="#spa">Treatments and prices</a>
+    </div>
+    <div class="door">
+      <span class="num">II</span>
+      <h3>The skincare line</h3>
+      <p>Natural products and the home care range, for use between visits or on their own.</p>
+      <a href="#shop">Shop the range</a>
+    </div>
+    <div class="door">
+      <span class="num">III</span>
+      <h3>The training school</h3>
+      <p>Professional classes for people building a career in skin and beauty.</p>
+      <a href="#train">Courses and dates</a>
+    </div>
+  </div>
+</div>
+
+<section id="spa">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">One</p>
+      <h2>Treatments</h2>
+      <p>By appointment at Wismar Street. Every treatment is finished with a recommendation for what to use at home, and nothing is ever rushed.</p>
+    </div>
+    <div class="note"><strong>Note for Felicia:</strong> waxing is the only service I could confirm from your page, so the rest of this list is placeholder. Send me your real treatments and prices and they go in exactly as you have them.</div>
+    <div class="list">
+      <div>
+        <div class="item"><span class="nm">Signature facial<small>Cleanse, exfoliate, extract, mask. 60 minutes.</small></span><span class="dots"></span><span class="pr">G$ 8,000</span></div>
+        <div class="item"><span class="nm">Deep cleansing facial<small>For congested or acne-prone skin. 75 minutes.</small></span><span class="dots"></span><span class="pr">G$ 10,000</span></div>
+        <div class="item"><span class="nm">Brightening treatment<small>For dark marks and uneven tone.</small></span><span class="dots"></span><span class="pr">G$ 12,000</span></div>
+        <div class="item"><span class="nm">Back facial<small>The area nobody can reach themselves.</small></span><span class="dots"></span><span class="pr">G$ 9,000</span></div>
+      </div>
+      <div>
+        <div class="item"><span class="nm">Waxing, full body<small>Done properly, by someone trained to do it.</small></span><span class="dots"></span><span class="pr">G$ 14,000</span></div>
+        <div class="item"><span class="nm">Waxing, by area<small>Brow, lip, underarm, leg, bikini.</small></span><span class="dots"></span><span class="pr">from G$ 1,500</span></div>
+        <div class="item"><span class="nm">Body scrub &amp; wrap<small>Full body exfoliation and finish.</small></span><span class="dots"></span><span class="pr">G$ 11,000</span></div>
+        <div class="item"><span class="nm">Consultation<small>Skin assessment and a plan. Free with any treatment.</small></span><span class="dots"></span><span class="pr">G$ 2,000</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="shop">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">Two</p>
+      <h2>The skincare line</h2>
+      <p>Your natural line and the home care range, sold on their own terms rather than as an afterthought to a treatment. Delivery anywhere in Guyana.</p>
+    </div>
+    <div class="note">Product names and prices below are placeholders. This section is built to sell to people who have never set foot in Linden, which is the part a Facebook page cannot do.</div>
+    <div class="prods">
+      <div class="prod"><h3>Cleansing gel</h3><p>Daily cleanser for the natural line. Gentle enough for every morning.</p><span class="pr">G$ 3,500</span></div>
+      <div class="prod"><h3>Brightening serum</h3><p>For dark marks and uneven tone, between treatments.</p><span class="pr">G$ 6,500</span></div>
+      <div class="prod"><h3>Facial oil</h3><p>Finishing oil for dry and mature skin.</p><span class="pr">G$ 5,000</span></div>
+      <div class="prod"><h3>Exfoliating scrub</h3><p>Weekly exfoliation, body and face versions.</p><span class="pr">G$ 4,000</span></div>
+      <div class="prod"><h3>Home care set</h3><p>The full routine, boxed. The one most clients leave with.</p><span class="pr">G$ 15,000</span></div>
+      <div class="prod"><h3>Aftercare for waxing</h3><p>To keep skin clear between appointments.</p><span class="pr">G$ 2,800</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="train">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">Three</p>
+      <h2>Training</h2>
+      <p>The part of the business with the furthest reach. Someone in Georgetown or Berbice will travel for a course, and will pay a deposit to hold a place, if they can see dates and know what is covered.</p>
+    </div>
+    <div class="course">
+      <div>
+        <h3>Professional skincare course</h3>
+        <p>For people starting out, and for working therapists who want a formal grounding.</p>
+        <ul>
+          <li>Skin anatomy and analysis</li>
+          <li>Treatment protocols and product knowledge</li>
+          <li>Hygiene, safety and client care</li>
+          <li>Supervised practical hours</li>
+          <li>Certificate on completion</li>
+        </ul>
+      </div>
+      <div class="box">
+        <p style="font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:#E3C76B">Next intake</p>
+        <b>Dates to confirm</b>
+        <p style="margin-top:10px">Send me your course list, dates and fees and this becomes a real enrolment page with a deposit form.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="book">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">Get in touch</p>
+      <h2>Book, order or enrol</h2>
+      <p>One form, three purposes. It arrives with you already sorted, so you know before you open it whether it is an appointment, an order or a course place.</p>
+    </div>
+    <form id="f" novalidate>
+      <div>
+        <label for="kind">What is this about</label>
+        <select id="kind">
+          <option>A treatment appointment</option>
+          <option>A skincare order</option>
+          <option>A place on a course</option>
+        </select>
+      </div>
+      <div><label for="svc">Which one</label><input id="svc" type="text" placeholder="e.g. signature facial, home care set"></div>
+      <div><label for="nm">Name</label><input id="nm" type="text" placeholder="Your name"></div>
+      <div><label for="ph">Phone or WhatsApp</label><input id="ph" type="tel" placeholder="6xx xxxx"></div>
+      <div><label for="dt">Preferred date</label><input id="dt" type="text" placeholder="e.g. Saturday morning"></div>
+      <div><label for="loc">Where are you</label><input id="loc" type="text" placeholder="Linden, Georgetown, elsewhere"></div>
+      <div class="full"><label for="msg">Anything else</label><textarea id="msg" rows="2" placeholder="Skin concerns, delivery address, questions"></textarea></div>
+      <div class="full"><button type="submit" class="btn gold" style="width:100%">Send</button></div>
+      <div class="ok" id="ok"></div>
+    </form>
+  </div>
+</section>
+
+<section>
+  <div class="wrap cols">
+    <div>
+      <h3>Visit</h3>
+      <ul>
+        <li>Wismar Street, Linden, Guyana</li>
+        <li style="margin-top:8px">Phone and WhatsApp<br><a href="tel:+5926303911">+592 630 3911</a></li>
+        <li style="margin-top:8px"><a href="mailto:feecolly@icloud.com">feecolly@icloud.com</a></li>
+      </ul>
+    </div>
+    <div>
+      <h3>Hours</h3>
+      <ul>
+        <li class="hours"><span>Monday to Friday</span><span>&ndash;</span></li>
+        <li class="hours"><span>Saturday</span><span>&ndash;</span></li>
+        <li class="hours"><span>Sunday</span><span>&ndash;</span></li>
+      </ul>
+      <p style="margin-top:10px;font-size:13px">Send me your hours and these fill in.</p>
+    </div>
+    <div>
+      <h3>Follow</h3>
+      <ul>
+        <li><a href="https://www.facebook.com/profile.php?id=100070955760746">Facebook</a></li>
+      </ul>
+      <p style="margin-top:10px;font-size:13px">Four reviews on Facebook, and room here for every one of them.</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap foot">
+    <span>Felicia's Exotic Spa &middot; Wismar Street, Linden</span>
+    <span>Mockup by CAEAutomations &middot; caeautomations.com</span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var f = document.getElementById('f');
+  var ok = document.getElementById('ok');
+  f.addEventListener('submit', function(e){
+    e.preventDefault();
+    var v = function(id){ var el=document.getElementById(id); return (el.value||'').trim(); };
+    var lines = [
+      'NEW ENQUIRY: ' + document.getElementById('kind').value,
+      'Item: '  + (v('svc')  || '(not given)'),
+      'Name: '  + (v('nm')   || '(not given)'),
+      'Phone: ' + (v('ph')   || '(not given)'),
+      'Date: '  + (v('dt')   || '(not given)'),
+      'Where: ' + (v('loc')  || '(not given)')
+    ];
+    if (v('msg')) lines.push('Notes: ' + v('msg'));
+    ok.className = 'ok show';
+    ok.innerHTML = '<strong>On the live site this would now be in your inbox and on your WhatsApp:</strong>';
+    var c = document.createElement('code');
+    c.textContent = lines.join('\n');
+    ok.appendChild(c);
+  });
+})();
+</script>
+</body>
+</html>
