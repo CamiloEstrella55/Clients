@@ -1,0 +1,1038 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sabrina's Tropical Blend</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700;9..144,900&family=Karla:wght@400;500;700&display=swap"
+    rel="stylesheet">
+  <style>
+    /* Sabrina's Tropical Blend — brand taken from the existing Canva page:
+     cream ground, vivid orange display, lilac accent.
+     Layout: stacked bands, menu as a three-column card grid, order builder in a sticky side rail. */
+    :root {
+      --cream: #FBF3E6;
+      --cream-deep: #F4E7D2;
+      --ink: #2B1E14;
+      --ink-soft: #6F5B49;
+      --orange: #F2691B;
+      --orange-deep: #C8500C;
+      --lilac: #CBB9E8;
+      --leaf: #3F7A46;
+      --line: rgba(43, 30, 20, .14);
+      --display: "Fraunces", Georgia, "Times New Roman", serif;
+      --body: "Karla", "Helvetica Neue", Arial, sans-serif;
+      color-scheme: light;
+    }
+
+    * {
+      box-sizing: border-box
+    }
+
+    html,
+    body {
+      margin: 0
+    }
+
+    body {
+      background: var(--cream);
+      color: var(--ink);
+      font-family: var(--body);
+      font-size: 17px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .wrap {
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 20px
+    }
+
+    a {
+      color: var(--orange-deep)
+    }
+
+    h1,
+    h2,
+    h3 {
+      font-family: var(--display);
+      margin: 0;
+      text-wrap: balance;
+      letter-spacing: -.015em
+    }
+
+    /* mockup banner */
+    .flag {
+      background: var(--ink);
+      color: var(--cream);
+      font-size: 13.5px;
+      letter-spacing: .01em;
+      padding: 9px 20px;
+      text-align: center;
+    }
+
+    .flag strong {
+      color: var(--lilac);
+      font-weight: 700
+    }
+
+    /* header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(251, 243, 230, .93);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .bar {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      min-height: 62px
+    }
+
+    .mark {
+      font-family: var(--display);
+      font-weight: 900;
+      font-size: 19px;
+      line-height: 1.05;
+      color: var(--orange);
+      text-decoration: none
+    }
+
+    .mark span {
+      display: block;
+      font-size: 10.5px;
+      letter-spacing: .22em;
+      color: var(--ink-soft);
+      font-family: var(--body);
+      font-weight: 700;
+      text-transform: uppercase
+    }
+
+    nav {
+      margin-left: auto;
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      flex-wrap: wrap
+    }
+
+    nav a {
+      color: var(--ink);
+      text-decoration: none;
+      font-weight: 500;
+      font-size: 15px
+    }
+
+    nav a:hover {
+      color: var(--orange-deep)
+    }
+
+    .btn {
+      display: inline-block;
+      background: var(--orange);
+      color: #fff;
+      border: 0;
+      font: 700 15px/1 var(--body);
+      padding: 13px 22px;
+      border-radius: 999px;
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    .btn:hover {
+      background: var(--orange-deep)
+    }
+
+    .btn.ghost {
+      background: transparent;
+      color: var(--ink);
+      border: 1.5px solid var(--ink)
+    }
+
+    .btn.ghost:hover {
+      background: var(--ink);
+      color: var(--cream)
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--lilac);
+      outline-offset: 2px
+    }
+
+    /* hero */
+    .hero {
+      padding: 58px 0 46px;
+      border-bottom: 1px solid var(--line)
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.25fr .9fr;
+      gap: 44px;
+      align-items: center
+    }
+
+    .eyebrow {
+      font-size: 12.5px;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+      font-weight: 700;
+      color: var(--ink-soft);
+      margin: 0 0 14px
+    }
+
+    .hero h1 {
+      font-size: clamp(44px, 7vw, 78px);
+      line-height: .95;
+      font-weight: 900;
+      color: var(--orange)
+    }
+
+    .hero p.lede {
+      font-size: 19px;
+      max-width: 46ch;
+      margin: 18px 0 26px;
+      color: var(--ink-soft)
+    }
+
+    .cta-row {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap
+    }
+
+    .proof {
+      display: flex;
+      gap: 26px;
+      margin-top: 30px;
+      flex-wrap: wrap
+    }
+
+    .proof div {
+      min-width: 0
+    }
+
+    .proof b {
+      display: block;
+      font-family: var(--display);
+      font-size: 26px;
+      font-weight: 900;
+      color: var(--ink);
+      font-variant-numeric: tabular-nums
+    }
+
+    .proof small {
+      color: var(--ink-soft);
+      font-size: 13.5px
+    }
+
+    .glass {
+      background: linear-gradient(170deg, #FFD9A8, #F2691B 55%, #C8500C);
+      border-radius: 18px;
+      padding: 30px;
+      color: #fff;
+      box-shadow: 0 18px 40px rgba(200, 80, 12, .22)
+    }
+
+    .glass h3 {
+      font-size: 22px;
+      font-weight: 700;
+      margin-bottom: 10px
+    }
+
+    .glass ul {
+      margin: 0;
+      padding-left: 18px;
+      font-size: 15.5px;
+      line-height: 1.75
+    }
+
+    .glass li::marker {
+      color: var(--lilac)
+    }
+
+    /* sections */
+    section {
+      padding: 54px 0;
+      border-bottom: 1px solid var(--line)
+    }
+
+    .sec-head {
+      display: flex;
+      align-items: flex-end;
+      gap: 18px;
+      flex-wrap: wrap;
+      margin-bottom: 8px
+    }
+
+    .sec-head h2 {
+      font-size: clamp(28px, 4vw, 40px);
+      font-weight: 900
+    }
+
+    .sec-head p {
+      margin: 0;
+      color: var(--ink-soft);
+      font-size: 15.5px
+    }
+
+    .note {
+      background: var(--cream-deep);
+      border: 1px solid var(--line);
+      border-left: 4px solid var(--lilac);
+      padding: 12px 16px;
+      border-radius: 8px;
+      font-size: 14.5px;
+      color: var(--ink-soft);
+      margin: 18px 0 26px
+    }
+
+    .group-title {
+      font-family: var(--body);
+      font-weight: 700;
+      font-size: 12.5px;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+      color: var(--orange-deep);
+      margin: 34px 0 14px;
+      display: flex;
+      align-items: center;
+      gap: 12px
+    }
+
+    .group-title::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: var(--line)
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px
+    }
+
+    .card {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 18px 18px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      min-width: 0
+    }
+
+    .card h3 {
+      font-size: 18px;
+      font-weight: 700
+    }
+
+    .card p {
+      margin: 0;
+      font-size: 14.5px;
+      color: var(--ink-soft);
+      flex: 1
+    }
+
+    .card .row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 4px
+    }
+
+    .price {
+      font-family: var(--display);
+      font-weight: 900;
+      font-size: 19px;
+      font-variant-numeric: tabular-nums
+    }
+
+    .add {
+      background: var(--cream-deep);
+      border: 1px solid var(--line);
+      color: var(--ink);
+      font: 700 13.5px/1 var(--body);
+      padding: 9px 14px;
+      border-radius: 999px;
+      cursor: pointer
+    }
+
+    .add:hover {
+      background: var(--lilac);
+      border-color: var(--lilac)
+    }
+
+    .tag {
+      align-self: flex-start;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      padding: 4px 9px;
+      border-radius: 999px;
+      background: rgba(63, 122, 70, .12);
+      color: var(--leaf)
+    }
+
+    .tag.pop {
+      background: rgba(242, 105, 27, .14);
+      color: var(--orange-deep)
+    }
+
+    /* order */
+    .order-grid {
+      display: grid;
+      grid-template-columns: 1fr 380px;
+      gap: 34px;
+      align-items: start
+    }
+
+    .panel {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 22px;
+      position: sticky;
+      top: 78px
+    }
+
+    .panel h3 {
+      font-size: 20px;
+      font-weight: 900;
+      margin-bottom: 4px
+    }
+
+    .panel .sub {
+      font-size: 14px;
+      color: var(--ink-soft);
+      margin: 0 0 16px
+    }
+
+    .lines {
+      list-style: none;
+      margin: 0 0 14px;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 9px
+    }
+
+    .lines li {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 14.5px;
+      border-bottom: 1px dashed var(--line);
+      padding-bottom: 9px
+    }
+
+    .lines .nm {
+      flex: 1;
+      min-width: 0
+    }
+
+    .lines .qty {
+      display: flex;
+      align-items: center;
+      gap: 7px
+    }
+
+    .lines button {
+      width: 25px;
+      height: 25px;
+      border-radius: 50%;
+      border: 1px solid var(--line);
+      background: var(--cream);
+      cursor: pointer;
+      font: 700 14px/1 var(--body);
+      color: var(--ink)
+    }
+
+    .lines .amt {
+      font-variant-numeric: tabular-nums;
+      min-width: 62px;
+      text-align: right;
+      font-weight: 700
+    }
+
+    .empty {
+      color: var(--ink-soft);
+      font-size: 14.5px;
+      font-style: italic;
+      padding: 8px 0 14px
+    }
+
+    .total {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      font-family: var(--display);
+      font-weight: 900;
+      font-size: 21px;
+      margin: 6px 0 18px
+    }
+
+    .fields {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 16px
+    }
+
+    .fields label {
+      font-size: 12.5px;
+      font-weight: 700;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      color: var(--ink-soft);
+      display: block;
+      margin-bottom: 5px
+    }
+
+    .fields input,
+    .fields select,
+    .fields textarea {
+      width: 100%;
+      font: 400 15px/1.4 var(--body);
+      padding: 11px 12px;
+      border: 1px solid var(--line);
+      border-radius: 9px;
+      background: var(--cream);
+      color: var(--ink)
+    }
+
+    .seg {
+      display: flex;
+      gap: 8px
+    }
+
+    .seg button {
+      flex: 1;
+      padding: 11px 8px;
+      border-radius: 9px;
+      border: 1.5px solid var(--line);
+      background: var(--cream);
+      font: 700 14px/1 var(--body);
+      color: var(--ink-soft);
+      cursor: pointer
+    }
+
+    .seg button[aria-pressed="true"] {
+      background: var(--ink);
+      color: var(--cream);
+      border-color: var(--ink)
+    }
+
+    .sent {
+      margin-top: 14px;
+      background: rgba(63, 122, 70, .1);
+      border: 1px solid rgba(63, 122, 70, .3);
+      color: var(--leaf);
+      border-radius: 9px;
+      padding: 12px;
+      font-size: 14px;
+      display: none
+    }
+
+    .sent.show {
+      display: block
+    }
+
+    .sent code {
+      display: block;
+      white-space: pre-wrap;
+      font-size: 12.5px;
+      margin-top: 8px;
+      color: var(--ink)
+    }
+
+    /* contact */
+    .cols {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 28px
+    }
+
+    .cols h3 {
+      font-size: 15px;
+      font-weight: 700;
+      margin-bottom: 10px
+    }
+
+    .cols p,
+    .cols li {
+      font-size: 15px;
+      color: var(--ink-soft);
+      margin: 0 0 6px
+    }
+
+    .cols ul {
+      list-style: none;
+      margin: 0;
+      padding: 0
+    }
+
+    .hours {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      font-variant-numeric: tabular-nums
+    }
+
+    footer {
+      padding: 30px 0 44px;
+      font-size: 13.5px;
+      color: var(--ink-soft)
+    }
+
+    .foot-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 18px;
+      flex-wrap: wrap
+    }
+
+    @media (max-width:900px) {
+
+      .hero-grid,
+      .order-grid {
+        grid-template-columns: 1fr
+      }
+
+      .cards {
+        grid-template-columns: repeat(2, 1fr)
+      }
+
+      .cols {
+        grid-template-columns: 1fr 1fr
+      }
+
+      .panel {
+        position: static
+      }
+
+      nav a {
+        display: none
+      }
+    }
+
+    @media (max-width:560px) {
+      .cards {
+        grid-template-columns: 1fr
+      }
+
+      .cols {
+        grid-template-columns: 1fr
+      }
+    }
+
+    @media (prefers-reduced-motion:reduce) {
+      * {
+        animation: none !important;
+        transition: none !important
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="flag">
+    Preview mockup prepared for Sabrina's Tropical Blend by <strong>CAEAutomations</strong>, this is a design proposal,
+    not a live site. Prices shown are placeholders.
+  </div>
+
+  <header>
+    <div class="wrap bar">
+      <a class="mark" href="#top">sabrina's tropical blend<span>Georgetown, Guyana</span></a>
+      <nav>
+        <a href="#smoothies">Smoothies</a>
+        <a href="#juices">Juices</a>
+        <a href="#sandwiches">Sandwiches</a>
+        <a href="#order">Order</a>
+        <a href="#visit">Contact</a>
+        <a class="btn" href="#order">Order now</a>
+      </nav>
+    </div>
+  </header>
+
+  <div id="top" class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <p class="eyebrow">Natural juices · Fresh sandwiches · Tropical smoothies</p>
+        <h1>Blended fresh,<br>made to order.</h1>
+        <p class="lede">Real fruit, no concentrate, nothing sitting on a shelf. Tell us what you want and when you want
+          it, and it is made when you arrive.</p>
+        <div class="cta-row">
+          <a class="btn" href="#order">Start an order</a>
+          <a class="btn ghost" href="#smoothies">See the menu</a>
+        </div>
+        <div class="proof">
+          <div><b>49,000</b><small>followers on Facebook</small></div>
+          <div><b>100%</b><small>from 14 reviews</small></div>
+          <div><b>18</b><small>drinks and sandwiches</small></div>
+        </div>
+      </div>
+      <div class="glass">
+        <h3>Good vibes, good price</h3>
+        <ul>
+          <li>Blended to order, never pre-made</li>
+          <li>Local fruit: guava, sorrel, beets, pineapple</li>
+          <li>Custom blends, pick your own fruit</li>
+          <li>Pickup or delivery in Georgetown</li>
+          <li>Order ahead and skip the wait</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <section id="smoothies">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>The menu</h2>
+        <p>Everything blended or built when you order it.</p>
+      </div>
+      <div class="note">
+        <strong>Note for Sabrina:</strong> the prices below are placeholders so you can see the layout. Send me your
+        real price list and they will be exact. Item names and descriptions are taken from your current page.
+      </div>
+
+      <div class="group-title">Smoothies &amp; specials</div>
+      <div class="cards">
+        <div class="card">
+          <span class="tag pop">Signature</span>
+          <h3>Pink Paradise</h3>
+          <p>A bold and refreshing strawberry blend with rich, concentrated flavour. Sweet, vibrant and perfectly
+            smooth.</p>
+          <div class="row"><span class="price">G$ 1,200</span><button class="add" data-item="Pink Paradise"
+              data-price="1200">Add</button></div>
+        </div>
+        <div class="card">
+          <h3>Pine Topia</h3>
+          <p>A tropical classic made with fresh pineapple. Naturally sweet, juicy and refreshing. Simple, clean, full of
+            island flavour.</p>
+          <div class="row"><span class="price">G$ 1,100</span><button class="add" data-item="Pine Topia"
+              data-price="1100">Add</button></div>
+        </div>
+        <div class="card">
+          <h3>Melon Wave</h3>
+          <p>A smooth blend of watermelon, banana and pineapple. Light, fruity and refreshing with a creamy tropical
+            wave.</p>
+          <div class="row"><span class="price">G$ 1,200</span><button class="add" data-item="Melon Wave"
+              data-price="1200">Add</button></div>
+        </div>
+        <div class="card">
+          <span class="tag">Green</span>
+          <h3>Green Mixture</h3>
+          <p>A fresh blend of green fruits and vegetables. Light, natural and refreshing.</p>
+          <div class="row"><span class="price">G$ 1,300</span><button class="add" data-item="Green Mixture"
+              data-price="1300">Add</button></div>
+        </div>
+        <div class="card">
+          <h3>Tropical Blend</h3>
+          <p>A vibrant mix of tropical fruits. Sweet, juicy and full of island flavour.</p>
+          <div class="row"><span class="price">G$ 1,200</span><button class="add" data-item="Tropical Blend"
+              data-price="1200">Add</button></div>
+        </div>
+        <div class="card">
+          <span class="tag pop">Your way</span>
+          <h3>Custom Made</h3>
+          <p>Your favourite fruits, blended your way. Fresh and made to order. Tell us the fruit in the notes box.</p>
+          <div class="row"><span class="price">G$ 1,400</span><button class="add" data-item="Custom Made"
+              data-price="1400">Add</button></div>
+        </div>
+      </div>
+
+      <div class="group-title" id="juices">Sabrina's local juices</div>
+      <div class="cards">
+        <div class="card">
+          <h3>Watermelon</h3>
+          <p>Fresh watermelon juice. Light, juicy and perfect for hydration.</p>
+          <div class="row"><span class="price">G$ 700</span><button class="add" data-item="Watermelon juice"
+              data-price="700">Add</button></div>
+        </div>
+        <div class="card">
+          <h3>Guava</h3>
+          <p>Rich and smooth guava juice with a naturally tropical sweetness.</p>
+          <div class="row"><span class="price">G$ 800</span><button class="add" data-item="Guava juice"
+              data-price="800">Add</button></div>
+        </div>
+        <div class="card">
+          <h3>Lime &amp; Cucumber</h3>
+          <p>Freshly squeezed lime and cucumber with a bright, tangy, refreshing taste.</p>
+          <div class="row"><span class="price">G$ 700</span><button class="add" data-item="Lime &amp; Cucumber"
+              data-price="700">Add</button></div>
+        </div>
+        <div class="card">
+          <span class="tag pop">Popular</span>
+          <h3>Pineapple Ginger</h3>
+          <p>Fresh pineapple juice with a touch of ginger for a bold, refreshing kick.</p>
+          <div class="row"><span class="price">G$ 800</span><button class="add" data-item="Pineapple Ginger"
+              data-price="800">Add</button></div>
+        </div>
+        <div class="card">
+          <span class="tag">Green</span>
+          <h3>Beets &amp; Lime</h3>
+          <p>Fresh beet juice blended with lime for a smooth, earthy, refreshing taste.</p>
+          <div class="row"><span class="price">G$ 800</span><button class="add" data-item="Beets &amp; Lime"
+              data-price="800">Add</button></div>
+        </div>
+        <div class="card">
+          <h3>Sorrel</h3>
+          <p>Traditional sorrel drink with a rich, spiced flavour. Refreshing and bold.</p>
+          <div class="row"><span class="price">G$ 700</span><button class="add" data-item="Sorrel"
+              data-price="700">Add</button></div>
+        </div>
+        <div class="card">
+          <h3>Cherry</h3>
+          <p>Fresh cherry flavour. Sweet and refreshing.</p>
+          <div class="row"><span class="price">G$ 700</span><button class="add" data-item="Cherry juice"
+              data-price="700">Add</button></div>
+        </div>
+        <div class="card">
+          <h3>Pineapple</h3>
+          <p>Fresh pineapple juice with a naturally sweet and tropical flavour.</p>
+          <div class="row"><span class="price">G$ 700</span><button class="add" data-item="Pineapple juice"
+              data-price="700">Add</button></div>
+        </div>
+      </div>
+
+      <div class="group-title" id="sandwiches">Sandwiches</div>
+      <div class="cards">
+        <div class="card">
+          <h3>Bacon</h3>
+          <p>Crispy bacon on fresh bread. Savoury and delicious.</p>
+          <div class="row"><span class="price">G$ 1,000</span><button class="add" data-item="Bacon sandwich"
+              data-price="1000">Add</button></div>
+        </div>
+        <div class="card">
+          <h3>Eggs &amp; Toast</h3>
+          <p>Toasted bread with fresh eggs. Simple, warm and satisfying.</p>
+          <div class="row"><span class="price">G$ 800</span><button class="add" data-item="Eggs &amp; Toast sandwich"
+              data-price="800">Add</button></div>
+        </div>
+        <div class="card">
+          <h3>Cheese</h3>
+          <p>Melted cheese on warm toast. Classic and comforting.</p>
+          <div class="row"><span class="price">G$ 800</span><button class="add" data-item="Cheese sandwich"
+              data-price="800">Add</button></div>
+        </div>
+        <div class="card">
+          <span class="tag">Veg</span>
+          <h3>Veggie</h3>
+          <p>Fresh vegetables on toasted bread. Light and flavourful.</p>
+          <div class="row"><span class="price">G$ 900</span><button class="add" data-item="Veggie sandwich"
+              data-price="900">Add</button></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="order">
+    <div class="wrap order-grid">
+      <div>
+        <div class="sec-head">
+          <h2>Order ahead</h2>
+        </div>
+        <p style="max-width:52ch;color:var(--ink-soft)">Pick what you want, choose pickup or delivery, and say when you
+          need it. The order arrives with you already itemised, so there is no back and forth in the inbox working out
+          what someone meant.</p>
+        <div class="note" style="margin-top:22px">
+          <strong>How this works on the live site:</strong> the finished order lands in your inbox and on your WhatsApp
+          the moment it is submitted, with the items, the time, the customer's name and number, and whether it is pickup
+          or delivery. In this mockup the button shows you the message that would be sent.
+        </div>
+        <div class="cols" style="margin-top:28px">
+          <div>
+            <h3>No commission</h3>
+            <p>Orders come straight to you. No platform takes a cut.</p>
+          </div>
+          <div>
+            <h3>Fewer messages</h3>
+            <p>No "how much is that", no "what time". It is all in the order.</p>
+          </div>
+          <div>
+            <h3>Works at any hour</h3>
+            <p>People order at night for the morning. You read it when you open.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h3>Your order</h3>
+        <p class="sub">Add items from the menu above.</p>
+        <ul class="lines" id="lines"></ul>
+        <p class="empty" id="empty">Nothing added yet.</p>
+        <div class="total"><span>Total</span><span id="total">G$ 0</span></div>
+        <div class="fields">
+          <div>
+            <label for="mode">Pickup or delivery</label>
+            <div class="seg" id="mode">
+              <button type="button" data-mode="Pickup" aria-pressed="true">Pickup</button>
+              <button type="button" data-mode="Delivery" aria-pressed="false">Delivery</button>
+            </div>
+          </div>
+          <div><label for="cname">Name</label><input id="cname" type="text" placeholder="Your name"></div>
+          <div><label for="cphone">Phone</label><input id="cphone" type="tel" placeholder="6xx xxxx"></div>
+          <div><label for="ctime">When for</label><input id="ctime" type="text" placeholder="e.g. today, 11:30am"></div>
+          <div><label for="cnote">Notes</label><textarea id="cnote" rows="2"
+              placeholder="Less ice, custom fruit, delivery address"></textarea></div>
+        </div>
+        <button class="btn" id="place" style="width:100%">Send order</button>
+        <div class="sent" id="sent"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="visit">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>Find us</h2>
+      </div>
+      <div class="cols" style="margin-top:22px">
+        <div>
+          <h3>Contact</h3>
+          <ul>
+            <li>Phone and WhatsApp<br><a href="tel:+5926188901">+592 618 8901</a></li>
+            <li style="margin-top:8px">Email<br><a
+                href="mailto:sabrinatropicalblend@gmail.com">sabrinatropicalblend@gmail.com</a></li>
+            <li style="margin-top:8px">Georgetown, Guyana</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Hours</h3>
+          <ul>
+            <li class="hours"><span>Monday to Friday</span><span>—</span></li>
+            <li class="hours"><span>Saturday</span><span>—</span></li>
+            <li class="hours"><span>Sunday</span><span>—</span></li>
+          </ul>
+          <p style="margin-top:10px;font-size:13.5px">Send me your opening hours and these fill in.</p>
+        </div>
+        <div>
+          <h3>Follow</h3>
+          <ul>
+            <li><a href="https://www.facebook.com/people/Sabrinas-Tropical-Blend/61584534731192/">Facebook</a></li>
+            <li><a href="https://www.instagram.com/sabrinas_tropical_blend/">Instagram</a></li>
+            <li><a href="https://www.tiktok.com/@sabrinastropicalblend">TikTok</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="wrap foot-row">
+      <span>Sabrina's Tropical Blend . Georgetown, Guyana</span>
+      <span>Mockup by CAEAutomations · caeautomations.com</span>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var cart = [];
+      var mode = "Pickup";
+      var linesEl = document.getElementById('lines');
+      var emptyEl = document.getElementById('empty');
+      var totalEl = document.getElementById('total');
+      var sentEl = document.getElementById('sent');
+
+      function fmt(n) { return "G$ " + n.toLocaleString('en-US'); }
+
+      function render() {
+        linesEl.innerHTML = '';
+        var total = 0;
+        cart.forEach(function (l, i) {
+          total += l.price * l.qty;
+          var li = document.createElement('li');
+
+          var nm = document.createElement('span');
+          nm.className = 'nm';
+          nm.textContent = l.item;
+
+          var qty = document.createElement('span');
+          qty.className = 'qty';
+          var minus = document.createElement('button');
+          minus.type = 'button'; minus.textContent = '−';
+          minus.setAttribute('aria-label', 'One less ' + l.item);
+          minus.onclick = function () { l.qty--; if (l.qty < 1) { cart.splice(i, 1); } render(); };
+          var count = document.createElement('span');
+          count.textContent = l.qty;
+          var plus = document.createElement('button');
+          plus.type = 'button'; plus.textContent = '+';
+          plus.setAttribute('aria-label', 'One more ' + l.item);
+          plus.onclick = function () { l.qty++; render(); };
+          qty.appendChild(minus); qty.appendChild(count); qty.appendChild(plus);
+
+          var amt = document.createElement('span');
+          amt.className = 'amt';
+          amt.textContent = fmt(l.price * l.qty);
+
+          li.appendChild(nm); li.appendChild(qty); li.appendChild(amt);
+          linesEl.appendChild(li);
+        });
+        emptyEl.style.display = cart.length ? 'none' : 'block';
+        totalEl.textContent = fmt(total);
+      }
+
+      Array.prototype.forEach.call(document.querySelectorAll('.add'), function (b) {
+        b.addEventListener('click', function () {
+          var name = b.getAttribute('data-item');
+          var price = parseInt(b.getAttribute('data-price'), 10);
+          var found = cart.filter(function (c) { return c.item === name; })[0];
+          if (found) { found.qty++; } else { cart.push({ item: name, price: price, qty: 1 }); }
+          sentEl.classList.remove('show');
+          render();
+        });
+      });
+
+      Array.prototype.forEach.call(document.querySelectorAll('#mode button'), function (b) {
+        b.addEventListener('click', function () {
+          mode = b.getAttribute('data-mode');
+          Array.prototype.forEach.call(document.querySelectorAll('#mode button'), function (o) {
+            o.setAttribute('aria-pressed', String(o === b));
+          });
+        });
+      });
+
+      document.getElementById('place').addEventListener('click', function () {
+        if (!cart.length) {
+          sentEl.className = 'sent show';
+          sentEl.textContent = 'Add something from the menu first.';
+          return;
+        }
+        var total = cart.reduce(function (s, l) { return s + l.price * l.qty; }, 0);
+        var lines = cart.map(function (l) { return '  ' + l.qty + ' x ' + l.item + '  ' + fmt(l.price * l.qty); }).join('\n');
+        var name = document.getElementById('cname').value.trim() || '(name)';
+        var phone = document.getElementById('cphone').value.trim() || '(phone)';
+        var when = document.getElementById('ctime').value.trim() || '(time)';
+        var note = document.getElementById('cnote').value.trim();
+        var msg = 'NEW ORDER ' + mode + '\n' + lines + '\nTotal: ' + fmt(total) +
+          '\nFor: ' + when + '\nName: ' + name + '\nPhone: ' + phone +
+          (note ? '\nNotes: ' + note : '');
+        sentEl.className = 'sent show';
+        sentEl.innerHTML = '<strong>On the live site this would now be in your inbox and WhatsApp:</strong>';
+        var code = document.createElement('code');
+        code.textContent = msg;
+        sentEl.appendChild(code);
+      });
+
+      render();
+    })();
+  </script>
+</body>
+
+</html>
