@@ -376,6 +376,67 @@
       border-color: var(--lilac)
     }
 
+    .add.added {
+      background: var(--leaf);
+      border-color: var(--leaf);
+      color: #fff
+    }
+
+    .incart {
+      font: 700 12px/1 var(--body);
+      color: var(--leaf);
+      background: rgba(63, 122, 70, .12);
+      border-radius: 999px;
+      padding: 5px 10px;
+      white-space: nowrap
+    }
+
+    .incart[hidden] {
+      display: none
+    }
+
+    /* mobile running total, so adding an item is always visible */
+    #minicart {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 50;
+      display: none;
+      align-items: center;
+      gap: 14px;
+      padding: 12px 18px calc(12px + env(safe-area-inset-bottom));
+      background: var(--ink);
+      color: var(--cream);
+      box-shadow: 0 -8px 24px rgba(43, 30, 20, .18)
+    }
+
+    #minicart.show {
+      display: flex
+    }
+
+    #minicart .mc-count {
+      font: 700 14px/1.3 var(--body)
+    }
+
+    #minicart .mc-total {
+      margin-left: auto;
+      font-family: var(--display);
+      font-weight: 900;
+      font-size: 18px;
+      font-variant-numeric: tabular-nums
+    }
+
+    #minicart a {
+      background: var(--orange);
+      color: #fff;
+      text-decoration: none;
+      font: 700 14px/1 var(--body);
+      padding: 11px 16px;
+      border-radius: 999px;
+      white-space: nowrap
+    }
+
     .tag {
       align-self: flex-start;
       font-size: 11px;
@@ -625,8 +686,12 @@
         position: static
       }
 
-      nav a {
+      nav a:not(.btn) {
         display: none
+      }
+
+      body {
+        padding-bottom: 76px
       }
     }
 
@@ -637,6 +702,27 @@
 
       .cols {
         grid-template-columns: 1fr
+      }
+
+      .bar {
+        gap: 10px
+      }
+
+      .mark {
+        font-size: 15px;
+        min-width: 0
+      }
+
+      .mark span {
+        font-size: 9px;
+        letter-spacing: .16em
+      }
+
+      nav a.btn {
+        padding: 10px 15px;
+        font-size: 13.5px;
+        white-space: nowrap;
+        flex-shrink: 0
       }
     }
 
@@ -934,6 +1020,12 @@
     </div>
   </section>
 
+  <div id="minicart" aria-live="polite">
+    <span class="mc-count" id="mcCount">0 items</span>
+    <span class="mc-total" id="mcTotal">G$ 0</span>
+    <a href="#order">View order</a>
+  </div>
+
   <footer>
     <div class="wrap foot-row">
       <span>Sabrina's Tropical Blend . Georgetown, Guyana</span>
@@ -986,9 +1078,44 @@
         });
         emptyEl.style.display = cart.length ? 'none' : 'block';
         totalEl.textContent = fmt(total);
+        syncCards();
+        syncMiniCart();
       }
 
-      Array.prototype.forEach.call(document.querySelectorAll('.add'), function (b) {
+      var addButtons = Array.prototype.slice.call(document.querySelectorAll('.add'));
+
+      // each card gets a pill showing how many of that item are in the order
+      addButtons.forEach(function (b) {
+        var pill = document.createElement('span');
+        pill.className = 'incart';
+        pill.hidden = true;
+        b.parentNode.insertBefore(pill, b);
+        b._pill = pill;
+      });
+
+      function syncCards() {
+        addButtons.forEach(function (b) {
+          var name = b.getAttribute('data-item');
+          var line = cart.filter(function (c) { return c.item === name; })[0];
+          if (line) {
+            b._pill.hidden = false;
+            b._pill.textContent = line.qty + ' in order';
+          } else {
+            b._pill.hidden = true;
+          }
+        });
+      }
+
+      function syncMiniCart() {
+        var count = cart.reduce(function (s, l) { return s + l.qty; }, 0);
+        var total = cart.reduce(function (s, l) { return s + l.price * l.qty; }, 0);
+        document.getElementById('mcCount').textContent = count === 1 ? '1 item' : count + ' items';
+        document.getElementById('mcTotal').textContent = fmt(total);
+        document.getElementById('minicart').classList.toggle('show', count > 0);
+      }
+
+      addButtons.forEach(function (b) {
+        var revert;
         b.addEventListener('click', function () {
           var name = b.getAttribute('data-item');
           var price = parseInt(b.getAttribute('data-price'), 10);
@@ -996,6 +1123,14 @@
           if (found) { found.qty++; } else { cart.push({ item: name, price: price, qty: 1 }); }
           sentEl.classList.remove('show');
           render();
+
+          b.classList.add('added');
+          b.textContent = 'Added';
+          clearTimeout(revert);
+          revert = setTimeout(function () {
+            b.classList.remove('added');
+            b.textContent = 'Add';
+          }, 1100);
         });
       });
 
