@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>E&amp;R Furniture &amp; Appliance Store</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;800&family=Work+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  /* E&R Furniture & Appliance Store, Lot 27 Annandale, East Coast Demerara.
+     Showroom catalogue: dark hero for depth, light grid below.
+     Slate teal and brass against charcoal. Motion is CSS transforms only,
+     so it stays fast on mobile data. */
+  :root{
+    --paper:#F3F1ED;
+    --paper-2:#E9E6DF;
+    --ink:#17181B;
+    --ink-2:#5C5F66;
+    --teal:#1F5B5E;
+    --teal-2:#2C7A7E;
+    --brass:#C08A3E;
+    --brass-2:#E0B268;
+    --line:rgba(23,24,27,.12);
+    --display:"Archivo",system-ui,sans-serif;
+    --body:"Work Sans",system-ui,sans-serif;
+    color-scheme:light;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  html,body{margin:0}
+  body{background:var(--paper);color:var(--ink);font-family:var(--body);font-size:16.5px;line-height:1.65;font-weight:300;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  .wrap{width:100%;max-width:1140px;margin:0 auto;padding:0 20px}
+  h1,h2,h3{font-family:var(--display);margin:0;font-weight:800;letter-spacing:-.02em;text-wrap:balance}
+  a{color:var(--teal)}
+
+  .flag{background:var(--brass);color:#2A1C06;font-size:13px;padding:9px 20px;text-align:center;font-weight:500;position:relative;z-index:60}
+
+  /* header */
+  header{position:sticky;top:0;z-index:50;background:rgba(243,241,237,.92);backdrop-filter:blur(10px);border-bottom:1px solid transparent;transition:border-color .3s,box-shadow .3s}
+  header.stuck{border-bottom-color:var(--line);box-shadow:0 6px 24px rgba(23,24,27,.06)}
+  .bar{display:flex;align-items:center;gap:16px;min-height:68px}
+  .mark{font-family:var(--display);font-weight:800;font-size:19px;color:var(--ink);text-decoration:none;line-height:1.05;letter-spacing:-.02em}
+  .mark span{display:block;font-family:var(--body);font-size:9.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--teal);font-weight:500;margin-top:3px}
+  nav{margin-left:auto;display:flex;align-items:center;gap:26px}
+  nav a{color:var(--ink);text-decoration:none;font-size:14.5px;font-weight:400;position:relative}
+  nav a:not(.btn)::after{content:"";position:absolute;left:0;bottom:-4px;width:0;height:2px;background:var(--brass);transition:width .28s cubic-bezier(.4,0,.2,1)}
+  nav a:not(.btn):hover::after{width:100%}
+  .btn{display:inline-flex;align-items:center;gap:8px;background:var(--teal);color:#fff;border:0;font:500 14.5px/1 var(--body);
+       padding:14px 24px;border-radius:3px;text-decoration:none;cursor:pointer;transition:transform .2s,box-shadow .25s,background .25s}
+  .btn:hover{background:var(--teal-2);transform:translateY(-2px);box-shadow:0 10px 24px rgba(31,91,94,.3)}
+  .btn.brass{background:var(--brass);color:#2A1C06}
+  .btn.brass:hover{background:var(--brass-2)}
+  .btn.ghost{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.4)}
+  .btn.ghost:hover{background:#fff;color:var(--ink);border-color:#fff}
+  :focus-visible{outline:2px solid var(--brass);outline-offset:3px}
+
+  /* hero */
+  .hero{position:relative;background:var(--ink);color:#fff;overflow:hidden;padding:76px 0 86px}
+  .hero .glow{position:absolute;border-radius:50%;filter:blur(90px);opacity:.5;pointer-events:none}
+  .g1{width:520px;height:520px;background:#1F5B5E;top:-180px;right:-120px;animation:drift 18s ease-in-out infinite alternate}
+  .g2{width:420px;height:420px;background:#8A5E1F;bottom:-200px;left:-120px;animation:drift 22s ease-in-out infinite alternate-reverse}
+  @keyframes drift{from{transform:translate3d(0,0,0) scale(1)}to{transform:translate3d(40px,-30px,0) scale(1.14)}}
+  .hero .wrap{position:relative;z-index:2}
+  .hero .eyebrow{font-size:11.5px;letter-spacing:.26em;text-transform:uppercase;color:var(--brass-2);font-weight:500;margin:0 0 18px}
+  .hero h1{font-size:clamp(40px,6.6vw,74px);line-height:1.02}
+  .hero h1 .l{display:block;overflow:hidden}
+  .hero h1 .l i{display:block;font-style:normal;transform:translateY(105%);animation:rise .85s cubic-bezier(.22,1,.36,1) forwards}
+  .hero h1 .l:nth-child(2) i{animation-delay:.1s}
+  .hero h1 .l:nth-child(3) i{animation-delay:.2s}
+  @keyframes rise{to{transform:translateY(0)}}
+  .hero p{font-size:18px;max-width:46ch;margin:22px 0 30px;color:rgba(255,255,255,.72);opacity:0;animation:fade .7s .45s forwards}
+  @keyframes fade{to{opacity:1}}
+  .hero .cta{display:flex;gap:12px;flex-wrap:wrap;opacity:0;animation:fade .7s .6s forwards}
+  .stats{display:flex;gap:40px;margin-top:44px;flex-wrap:wrap;opacity:0;animation:fade .7s .8s forwards}
+  .stats b{display:block;font-family:var(--display);font-size:32px;font-weight:800;color:var(--brass-2);font-variant-numeric:tabular-nums}
+  .stats small{color:rgba(255,255,255,.6);font-size:13px}
+
+  /* reveal on scroll */
+  .rv{opacity:0;transform:translateY(26px);transition:opacity .7s cubic-bezier(.22,1,.36,1),transform .7s cubic-bezier(.22,1,.36,1)}
+  .rv.in{opacity:1;transform:none}
+
+  section{padding:64px 0;border-top:1px solid var(--line)}
+  .sec-head .eyebrow{font-size:11.5px;letter-spacing:.26em;text-transform:uppercase;color:var(--teal);font-weight:500;margin:0 0 10px}
+  .sec-head h2{font-size:clamp(28px,4.4vw,42px)}
+  .sec-head p{margin:12px 0 0;color:var(--ink-2);max-width:58ch;font-size:15.5px}
+  .note{background:var(--paper-2);border-left:3px solid var(--brass);padding:13px 16px;font-size:14px;color:var(--ink-2);margin:22px 0 0}
+
+  /* category strip with 3d tilt */
+  .cats{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:30px;perspective:1200px}
+  .cat{background:#fff;border:1px solid var(--line);padding:26px 22px;border-radius:4px;transform-style:preserve-3d;
+       transition:transform .35s cubic-bezier(.22,1,.36,1),box-shadow .35s;will-change:transform}
+  .cat:hover{box-shadow:0 22px 44px rgba(23,24,27,.14)}
+  .cat .ic{width:42px;height:42px;border-radius:3px;background:linear-gradient(135deg,var(--teal),var(--teal-2));margin-bottom:14px;
+           display:flex;align-items:center;justify-content:center;color:#fff;font-family:var(--display);font-weight:800;font-size:17px;
+           transform:translateZ(28px)}
+  .cat h3{font-size:19px;transform:translateZ(18px)}
+  .cat p{margin:6px 0 0;font-size:14px;color:var(--ink-2);transform:translateZ(10px)}
+
+  /* product grid */
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:28px;perspective:1400px}
+  .card{background:#fff;border:1px solid var(--line);border-radius:4px;overflow:hidden;display:flex;flex-direction:column;
+        transform-style:preserve-3d;transition:transform .35s cubic-bezier(.22,1,.36,1),box-shadow .35s;will-change:transform}
+  .card:hover{box-shadow:0 26px 50px rgba(23,24,27,.16)}
+  .shot{height:168px;position:relative;overflow:hidden;background:linear-gradient(135deg,#2A2C31,#141518)}
+  .shot::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 30% 25%,rgba(224,178,104,.3),transparent 62%);
+               transition:transform .6s cubic-bezier(.22,1,.36,1)}
+  .card:hover .shot::after{transform:scale(1.25)}
+  .shot span{position:absolute;left:16px;bottom:14px;color:rgba(255,255,255,.5);font-size:11.5px;letter-spacing:.16em;text-transform:uppercase}
+  .card .body{padding:18px;display:flex;flex-direction:column;gap:7px;flex:1}
+  .card h3{font-size:18px}
+  .card p{margin:0;font-size:14px;color:var(--ink-2);flex:1}
+  .card .row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:6px}
+  .price{font-family:var(--display);font-weight:800;font-size:18px;font-variant-numeric:tabular-nums}
+  .pill{font-size:11px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;padding:5px 9px;border-radius:999px;background:rgba(31,91,94,.1);color:var(--teal)}
+  .pill.order{background:rgba(192,138,62,.16);color:#8A5E1F}
+
+  /* preorder band */
+  .band{background:var(--teal);color:#fff;border-radius:5px;padding:34px;display:grid;grid-template-columns:1.4fr 1fr;gap:30px;align-items:center;margin-top:30px;position:relative;overflow:hidden}
+  .band::before{content:"";position:absolute;width:360px;height:360px;border-radius:50%;background:rgba(224,178,104,.18);filter:blur(60px);top:-120px;right:-80px}
+  .band h3{font-size:28px;color:#fff;position:relative}
+  .band p{margin:10px 0 0;color:rgba(255,255,255,.8);font-size:15.5px;position:relative}
+  .band .box{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);padding:20px;border-radius:4px;position:relative}
+  .band .box b{display:block;font-family:var(--display);font-size:15px;color:var(--brass-2);margin-bottom:6px}
+  .band .box p{margin:0;font-size:14px}
+
+  /* form */
+  form{background:#fff;border:1px solid var(--line);border-radius:5px;padding:28px;margin-top:28px;display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  form .full{grid-column:1/-1}
+  label{display:block;font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-2);font-weight:500;margin-bottom:6px}
+  input,select,textarea{width:100%;font:300 15px/1.5 var(--body);padding:12px;border:1px solid var(--line);background:var(--paper);color:var(--ink);border-radius:3px;transition:border-color .2s,box-shadow .2s}
+  input:focus,select:focus,textarea:focus{border-color:var(--teal);box-shadow:0 0 0 3px rgba(31,91,94,.12);outline:none}
+  .ok{grid-column:1/-1;background:rgba(31,91,94,.07);border:1px solid rgba(31,91,94,.25);padding:14px;font-size:14.5px;color:var(--teal);border-radius:3px;display:none}
+  .ok.show{display:block;animation:pop .35s cubic-bezier(.22,1,.36,1)}
+  @keyframes pop{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+  .ok code{display:block;white-space:pre-wrap;font-size:12.5px;margin-top:8px;color:var(--ink)}
+
+  .cols{display:grid;grid-template-columns:repeat(3,1fr);gap:30px}
+  .cols h3{font-size:15px;font-family:var(--body);font-weight:500;letter-spacing:.04em;margin-bottom:10px}
+  .cols p,.cols li{font-size:15px;color:var(--ink-2);margin:0 0 6px}
+  .cols ul{list-style:none;margin:0;padding:0}
+  .hours{display:flex;justify-content:space-between;gap:10px;font-variant-numeric:tabular-nums}
+  footer{padding:28px 0 52px;font-size:13px;color:var(--ink-2)}
+  .foot{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:22px}
+
+  @media (max-width:900px){
+    .cats,.grid,.cols{grid-template-columns:1fr 1fr}
+    .band{grid-template-columns:1fr}
+    form{grid-template-columns:1fr}
+    nav a:not(.btn){display:none}
+  }
+  @media (max-width:560px){
+    .cats,.grid,.cols{grid-template-columns:1fr}
+    .mark{font-size:16px}
+    nav a.btn{padding:11px 16px;font-size:13px;white-space:nowrap}
+    .stats{gap:24px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{animation:none!important;transition:none!important}
+    .rv{opacity:1;transform:none}
+    .hero h1 .l i{transform:none}
+    .hero p,.hero .cta,.stats{opacity:1}
+  }
+</style>
+</head>
+<body>
+
+<div class="flag">Preview mockup prepared for E&amp;R Furniture &amp; Appliance Store by CAEAutomations. A design proposal, not a live site. Product names and prices are placeholders.</div>
+
+<header id="hd">
+  <div class="wrap bar">
+    <a class="mark" href="#top">E&amp;R Furniture<span>Annandale &middot; East Coast Demerara</span></a>
+    <nav>
+      <a href="#range">Range</a>
+      <a href="#stock">In stock</a>
+      <a href="#preorder">Pre-order</a>
+      <a href="#visit">Visit</a>
+      <a href="#enquire" class="btn">Enquire</a>
+    </nav>
+  </div>
+</header>
+
+<div class="hero" id="top">
+  <div class="glow g1"></div>
+  <div class="glow g2"></div>
+  <div class="wrap">
+    <p class="eyebrow">Furniture &amp; appliances &middot; Lot 27, Annandale</p>
+    <h1>
+      <span class="l"><i>For all your</i></span>
+      <span class="l"><i>furniture</i></span>
+      <span class="l"><i>needs.</i></span>
+    </h1>
+    <p>Beds, cabinets, chairs, tables and chest of drawers, plus household appliances. In stock at Annandale, or pre-ordered to your specification.</p>
+    <div class="cta">
+      <a class="btn brass" href="#stock">See what's in stock</a>
+      <a class="btn ghost" href="#preorder">Place a pre-order</a>
+    </div>
+    <div class="stats">
+      <div><b data-count="1700">0</b><small>following on Facebook</small></div>
+      <div><b data-count="6">0</b><small>categories in store</small></div>
+      <div><b data-count="27">0</b><small>Lot 27, Annandale, ECD</small></div>
+    </div>
+  </div>
+</div>
+
+<section id="range">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <p class="eyebrow">The range</p>
+      <h2>What we carry</h2>
+      <p>Taken from your own page. Everything here is a category you already sell; the individual pieces and prices below are placeholders until you send me your list.</p>
+    </div>
+    <div class="cats">
+      <div class="cat rv"><div class="ic">01</div><h3>Beds</h3><p>Single through to king, frames and sets.</p></div>
+      <div class="cat rv"><div class="ic">02</div><h3>Cabinets</h3><p>Storage, display and kitchen units.</p></div>
+      <div class="cat rv"><div class="ic">03</div><h3>Chairs</h3><p>Dining, lounge and occasional seating.</p></div>
+      <div class="cat rv"><div class="ic">04</div><h3>Tables</h3><p>Dining, centre and side tables.</p></div>
+      <div class="cat rv"><div class="ic">05</div><h3>Chest of drawers</h3><p>Bedroom storage in several finishes.</p></div>
+      <div class="cat rv"><div class="ic">06</div><h3>Appliances</h3><p>Household appliances alongside the furniture.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="stock">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <p class="eyebrow">In stock now</p>
+      <h2>On the floor at Annandale</h2>
+      <p>The thing a Facebook feed cannot do: show everything you have at once, with sizes and prices, so somebody decides before making the drive out to the railway embankment.</p>
+    </div>
+    <div class="grid">
+      <div class="card rv"><div class="shot"><span>Photograph</span></div><div class="body"><h3>Queen bed frame</h3><p>Hardwood frame with headboard. 60 x 80 inches.</p><div class="row"><span class="price">G$ 95,000</span><span class="pill">In stock</span></div></div></div>
+      <div class="card rv"><div class="shot"><span>Photograph</span></div><div class="body"><h3>Four-drawer chest</h3><p>Bedroom storage, three finishes available.</p><div class="row"><span class="price">G$ 48,000</span><span class="pill">In stock</span></div></div></div>
+      <div class="card rv"><div class="shot"><span>Photograph</span></div><div class="body"><h3>Six-seat dining set</h3><p>Table with six chairs, solid construction.</p><div class="row"><span class="price">G$ 165,000</span><span class="pill">In stock</span></div></div></div>
+      <div class="card rv"><div class="shot"><span>Photograph</span></div><div class="body"><h3>Display cabinet</h3><p>Glass-front, four shelves, lockable base.</p><div class="row"><span class="price">G$ 78,000</span><span class="pill order">Pre-order</span></div></div></div>
+      <div class="card rv"><div class="shot"><span>Photograph</span></div><div class="body"><h3>Lounge chair</h3><p>Upholstered, fabric choice on request.</p><div class="row"><span class="price">G$ 42,000</span><span class="pill">In stock</span></div></div></div>
+      <div class="card rv"><div class="shot"><span>Photograph</span></div><div class="body"><h3>Kitchen cabinet unit</h3><p>Built to the measurements of your kitchen.</p><div class="row"><span class="price">from G$ 120,000</span><span class="pill order">Pre-order</span></div></div></div>
+    </div>
+    <div class="note rv"><strong>Note for E&amp;R:</strong> every piece and price above is a placeholder so you can see the layout. Send me your real stock with prices and sizes and they go in exactly as you have them. Photographs replace the dark panels.</div>
+  </div>
+</section>
+
+<section id="preorder">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <p class="eyebrow">Pre-orders</p>
+      <h2>Built to your measurements</h2>
+    </div>
+    <div class="band rv">
+      <div>
+        <h3>You already take pre-orders. This is where they should arrive.</h3>
+        <p>Your post on 2 December said pre-orders now. At the moment that means somebody messages the page and you work out the piece, the size, the finish and the deposit by hand, one reply at a time.</p>
+      </div>
+      <div class="box">
+        <b>What changes</b>
+        <p>A pre-order form that reaches you with the piece, the measurements, the finish, the delivery address and the date already filled in. You price it once and reply.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="enquire">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <p class="eyebrow">Get in touch</p>
+      <h2>Enquire or pre-order</h2>
+      <p>One form for both. It arrives sorted, so you know before you open it whether somebody is asking about stock or commissioning a piece.</p>
+    </div>
+    <form id="f" class="rv" novalidate>
+      <div>
+        <label for="kind">What is this about</label>
+        <select id="kind"><option>Something in stock</option><option>A pre-order, built to measure</option><option>Appliances</option><option>Delivery question</option></select>
+      </div>
+      <div><label for="item">Which piece</label><input id="item" type="text" placeholder="e.g. queen bed frame, kitchen cabinet"></div>
+      <div><label for="nm">Name</label><input id="nm" type="text" placeholder="Your name"></div>
+      <div><label for="ph">Phone or WhatsApp</label><input id="ph" type="tel" placeholder="6xx xxxx"></div>
+      <div><label for="sz">Measurements, if made to order</label><input id="sz" type="text" placeholder="Width x depth x height"></div>
+      <div><label for="loc">Delivery to</label><input id="loc" type="text" placeholder="Village or address"></div>
+      <div class="full"><label for="msg">Anything else</label><textarea id="msg" rows="2" placeholder="Finish, colour, timing"></textarea></div>
+      <div class="full"><button type="submit" class="btn brass" style="width:100%;justify-content:center">Send enquiry</button></div>
+      <div class="ok" id="ok"></div>
+    </form>
+  </div>
+</section>
+
+<section id="visit">
+  <div class="wrap cols">
+    <div class="rv">
+      <h3>Visit the store</h3>
+      <ul>
+        <li>Lot 27, Annandale New Scheme</li>
+        <li>Railway Embankment, East Coast Demerara</li>
+        <li style="margin-top:8px">Phone and WhatsApp<br><a href="tel:+5926280944">+592 628 0944</a></li>
+      </ul>
+    </div>
+    <div class="rv">
+      <h3>Opening hours</h3>
+      <ul>
+        <li class="hours"><span>Monday to Friday</span><span>&ndash;</span></li>
+        <li class="hours"><span>Saturday</span><span>&ndash;</span></li>
+        <li class="hours"><span>Sunday</span><span>&ndash;</span></li>
+      </ul>
+      <p style="margin-top:10px;font-size:13px">Send me your hours and these fill in. Facebook currently shows different hours on different listings.</p>
+    </div>
+    <div class="rv">
+      <h3>Delivery</h3>
+      <p>Tell me which areas you deliver to and what you charge, and this becomes a proper delivery section rather than a question people have to ask.</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap foot">
+    <span>E&amp;R Furniture &amp; Appliance Store &middot; Lot 27, Annandale, ECD</span>
+    <span>Mockup by CAEAutomations &middot; caeautomations.com</span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* sticky header shadow */
+  var hd = document.getElementById('hd');
+  addEventListener('scroll', function(){ hd.classList.toggle('stuck', scrollY > 10); }, {passive:true});
+
+  /* reveal on scroll, staggered within a group */
+  var items = [].slice.call(document.querySelectorAll('.rv'));
+  if (reduced || !('IntersectionObserver' in window)) {
+    items.forEach(function(el){ el.classList.add('in'); });
+  } else {
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if (!e.isIntersecting) return;
+        var sibs = [].slice.call(e.target.parentNode.children).filter(function(n){ return n.classList.contains('rv'); });
+        var i = Math.max(0, sibs.indexOf(e.target));
+        e.target.style.transitionDelay = Math.min(i * 70, 420) + 'ms';
+        e.target.classList.add('in');
+        io.unobserve(e.target);
+      });
+    }, {rootMargin:'0px 0px -8% 0px', threshold:.12});
+    items.forEach(function(el){ io.observe(el); });
+  }
+
+  /* count up the hero figures once visible */
+  var nums = [].slice.call(document.querySelectorAll('[data-count]'));
+  function run(el){
+    var target = parseInt(el.getAttribute('data-count'), 10);
+    if (reduced){ el.textContent = target.toLocaleString('en-US'); return; }
+    var t0 = null, dur = 1100;
+    function step(ts){
+      if (!t0) t0 = ts;
+      var p = Math.min((ts - t0) / dur, 1);
+      var eased = 1 - Math.pow(1 - p, 3);
+      el.textContent = Math.round(target * eased).toLocaleString('en-US');
+      if (p < 1) requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  }
+  if ('IntersectionObserver' in window){
+    var io2 = new IntersectionObserver(function(es){
+      es.forEach(function(e){ if (e.isIntersecting){ run(e.target); io2.unobserve(e.target); } });
+    }, {threshold:.5});
+    nums.forEach(function(n){ io2.observe(n); });
+  } else { nums.forEach(run); }
+
+  /* 3d tilt on cards, pointer only */
+  if (!reduced && matchMedia('(hover: hover) and (pointer: fine)').matches){
+    [].slice.call(document.querySelectorAll('.cat, .card')).forEach(function(el){
+      el.addEventListener('mousemove', function(ev){
+        var r = el.getBoundingClientRect();
+        var px = (ev.clientX - r.left) / r.width - .5;
+        var py = (ev.clientY - r.top) / r.height - .5;
+        el.style.transform = 'rotateY(' + (px * 9).toFixed(2) + 'deg) rotateX(' + (-py * 9).toFixed(2) + 'deg) translateY(-6px)';
+      });
+      el.addEventListener('mouseleave', function(){ el.style.transform = ''; });
+    });
+  }
+
+  /* form */
+  var f = document.getElementById('f'), ok = document.getElementById('ok');
+  f.addEventListener('submit', function(e){
+    e.preventDefault();
+    var v = function(id){ return (document.getElementById(id).value || '').trim(); };
+    var lines = [
+      'ENQUIRY: ' + document.getElementById('kind').value,
+      'Piece: '   + (v('item') || '(not given)'),
+      'Name: '    + (v('nm')   || '(not given)'),
+      'Phone: '   + (v('ph')   || '(not given)'),
+      'Size: '    + (v('sz')   || '(not given)'),
+      'Deliver: ' + (v('loc')  || '(not given)')
+    ];
+    if (v('msg')) lines.push('Notes: ' + v('msg'));
+    ok.className = 'ok show';
+    ok.innerHTML = '<strong>On the live site this would now be in your inbox and on your WhatsApp:</strong>';
+    var c = document.createElement('code');
+    c.textContent = lines.join('\n');
+    ok.appendChild(c);
+  });
+})();
+</script>
+</body>
+</html>
