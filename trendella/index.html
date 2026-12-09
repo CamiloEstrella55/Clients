@@ -64,7 +64,7 @@
   /* hero */
   .hero{background:var(--wine);color:var(--cream);position:relative;overflow:hidden}
   .hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
-  .hero .wrap{padding:66px 26px 74px;display:grid;grid-template-columns:1.05fr .95fr;gap:52px;align-items:center;position:relative;z-index:2}
+  .hero .wrap{padding:60px 26px 68px;display:grid;grid-template-columns:1.05fr .95fr;gap:52px;align-items:center;position:relative;z-index:2}
   .hero .kick{color:var(--gold-2);opacity:0;animation:fd .8s .1s forwards}
   .hero h1{font-size:clamp(46px,8.2vw,96px);line-height:.98;margin:16px 0 0;color:var(--cream)}
   .hero h1 .l{display:block;overflow:hidden}
@@ -79,7 +79,7 @@
   .hero .rule span{height:1px;flex:1;background:linear-gradient(90deg,var(--gold),transparent)}
   .hero .rule b{font-weight:400;font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold-2);white-space:nowrap}
 
-  .shot{position:relative;opacity:0;animation:fd 1s .35s forwards}
+  .shot{position:relative;width:100%;max-width:425px;margin-left:auto;opacity:0;animation:fd 1s .35s forwards}
   .shot .ring{position:absolute;inset:-6% -4% -6% -4%;border:1px solid rgba(201,162,39,.4);border-radius:50%;animation:spin 46s linear infinite}
   .shot .ring::before{content:"";position:absolute;top:-4px;left:50%;width:7px;height:7px;background:var(--gold);border-radius:50%}
   @keyframes spin{to{transform:rotate(360deg)}}
@@ -107,7 +107,7 @@
   .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:30px}
   .card{background:var(--cream);text-decoration:none;color:inherit;display:block;position:relative}
   .card .fr{position:relative;overflow:hidden;background:#fff}
-  .card .fr img{width:100%;aspect-ratio:1/1;object-fit:cover;transition:transform 1s cubic-bezier(.19,1,.22,1)}
+  .card .fr img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:center 46%;transition:transform 1s cubic-bezier(.19,1,.22,1)}
   .card:hover .fr img{transform:scale(1.07)}
   .card .fr::after{content:"";position:absolute;inset:9px;border:1px solid var(--gold);opacity:0;transform:scale(1.04);
     transition:opacity .4s,transform .5s cubic-bezier(.19,1,.22,1);pointer-events:none}
