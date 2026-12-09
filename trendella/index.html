@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trendella</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@500;700;800&family=Manrope:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  /* Trendella, Diamond, Georgetown. Apparel, jewellery, authentic designer bags.
+     Treated as a lookbook: high-key gallery white, oversized Syne, staggered
+     tiles rather than a uniform grid. Claret accent. The spine of the page is
+     authenticity, because that is what "authentic Kate Spade" has to prove. */
+  :root{
+    --paper:#FAF8F5;
+    --paper-2:#F1EDE7;
+    --ink:#101010;
+    --ink-2:#6E6A64;
+    --claret:#8C1D3F;
+    --claret-2:#A82A4F;
+    --rule:rgba(16,16,16,.14);
+    --rule-soft:rgba(16,16,16,.07);
+    --disp:"Syne",Impact,sans-serif;
+    --body:"Manrope",Helvetica,Arial,sans-serif;
+    color-scheme:light;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  html,body{margin:0}
+  body{background:var(--paper);color:var(--ink);font-family:var(--body);font-weight:300;font-size:16.5px;line-height:1.62;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+  .wrap{width:100%;max-width:1220px;margin:0 auto;padding:0 26px}
+  h1,h2,h3{margin:0;font-family:var(--disp);font-weight:800;letter-spacing:-.03em;text-wrap:balance}
+  a{color:var(--claret)}
+  .tag{font-family:var(--body);font-weight:600;font-size:11px;letter-spacing:.26em;text-transform:uppercase}
+
+  .notice{background:var(--ink);color:var(--paper)}
+  .notice .wrap{padding:9px 26px;font-size:12.5px;letter-spacing:.08em}
+  .notice b{color:#E8A2B8;font-weight:600}
+
+  header{position:sticky;top:0;z-index:60;background:rgba(250,248,245,.9);backdrop-filter:blur(12px);transition:box-shadow .3s}
+  header.stuck{box-shadow:0 1px 0 var(--rule)}
+  .bar{display:flex;align-items:center;gap:20px;min-height:72px}
+  .logo{font-family:var(--disp);font-weight:800;font-size:23px;letter-spacing:-.04em;color:var(--ink);text-decoration:none}
+  .logo i{font-style:normal;color:var(--claret)}
+  nav{margin-left:auto;display:flex;align-items:center;gap:30px}
+  nav a{font-size:13.5px;font-weight:500;letter-spacing:.04em;color:var(--ink);text-decoration:none;opacity:.78;transition:opacity .2s}
+  nav a:hover{opacity:1}
+  .cta{display:inline-block;background:var(--ink);color:var(--paper);font-weight:600;font-size:13px;letter-spacing:.14em;text-transform:uppercase;
+       padding:14px 24px;text-decoration:none;border:0;cursor:pointer;position:relative;overflow:hidden;transition:color .3s}
+  .cta::before{content:"";position:absolute;inset:0;background:var(--claret);transform:translateY(101%);transition:transform .34s cubic-bezier(.19,1,.22,1);z-index:0}
+  .cta:hover::before{transform:translateY(0)}
+  .cta span{position:relative;z-index:1}
+  :focus-visible{outline:2px solid var(--claret);outline-offset:3px}
+
+  /* lookbook opener */
+  .open{padding:52px 0 0;position:relative}
+  .open h1{font-size:clamp(56px,13vw,172px);line-height:.82;letter-spacing:-.05em}
+  .open h1 .ln{display:block;overflow:hidden}
+  .open h1 .ln i{display:block;font-style:normal;transform:translateY(103%);animation:rise 1.05s cubic-bezier(.19,1,.22,1) forwards}
+  .open h1 .ln:nth-child(2) i{animation-delay:.1s}
+  @keyframes rise{to{transform:translateY(0)}}
+  .open .sub{display:grid;grid-template-columns:1fr 360px;gap:40px;align-items:end;margin-top:26px;padding-bottom:30px;border-bottom:1px solid var(--ink)}
+  .open .sub p{margin:0;font-size:17.5px;color:var(--ink-2);max-width:40ch;opacity:0;animation:fade .8s .55s forwards}
+  @keyframes fade{to{opacity:1}}
+  .open .sub .right{opacity:0;animation:fade .8s .7s forwards;text-align:right}
+
+  /* marquee */
+  .mq{border-bottom:1px solid var(--rule);overflow:hidden;padding:14px 0;background:var(--paper)}
+  .mq-in{display:flex;gap:46px;width:max-content;animation:slide 32s linear infinite}
+  .mq span{font-family:var(--disp);font-weight:700;font-size:15px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-2);white-space:nowrap}
+  .mq span::after{content:"\2022";margin-left:46px;color:var(--claret)}
+  @keyframes slide{to{transform:translateX(-50%)}}
+
+  section{padding:76px 0}
+  .head{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;flex-wrap:wrap;margin-bottom:38px}
+  .head h2{font-size:clamp(30px,5.4vw,58px);line-height:.96}
+  .head p{margin:10px 0 0;color:var(--ink-2);max-width:48ch}
+
+  /* staggered lookbook tiles */
+  .look{display:grid;grid-template-columns:repeat(12,1fr);gap:22px}
+  .tile{grid-column:span 4;text-decoration:none;color:inherit;display:block}
+  .tile.wide{grid-column:span 6}
+  .tile.tall .img{aspect-ratio:3/4}
+  .tile .img{position:relative;overflow:hidden;background:linear-gradient(150deg,#1A1A1A,#2E2124);aspect-ratio:1/1}
+  .tile.wide .img{aspect-ratio:16/11}
+  .tile .img::after{content:"";position:absolute;inset:0;background:linear-gradient(160deg,rgba(140,29,63,.5),transparent 60%);
+    transform:scale(1.02);transition:transform .8s cubic-bezier(.19,1,.22,1),opacity .5s;opacity:.8}
+  .tile:hover .img::after{transform:scale(1.3) rotate(5deg);opacity:1}
+  .tile .img b{position:absolute;left:16px;top:14px;z-index:2;font-family:var(--body);font-weight:600;font-size:10.5px;letter-spacing:.22em;text-transform:uppercase;color:rgba(250,248,245,.55)}
+  .tile .img .badge{position:absolute;right:14px;top:14px;z-index:2;background:var(--paper);color:var(--ink);font-size:10px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;padding:6px 10px}
+  .tile .cap{display:flex;justify-content:space-between;gap:14px;align-items:baseline;padding:14px 2px 0;border-top:1px solid var(--rule-soft);margin-top:12px}
+  .tile h3{font-size:19px;letter-spacing:-.02em}
+  .tile .pr{font-family:var(--disp);font-weight:700;font-size:17px;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .tile small{display:block;color:var(--ink-2);font-size:13.5px;margin-top:3px;font-weight:300}
+
+  /* authenticity */
+  .auth{background:var(--ink);color:var(--paper)}
+  .auth .wrap{padding-top:78px;padding-bottom:78px}
+  .auth .tag{color:#E8A2B8}
+  .auth h2{font-size:clamp(30px,5.2vw,56px);line-height:.98;margin:16px 0 0;max-width:17ch}
+  .auth .four{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:46px;border-top:1px solid rgba(250,248,245,.22)}
+  .auth .four div{padding:26px 22px 0 0;border-right:1px solid rgba(250,248,245,.14)}
+  .auth .four div:last-child{border-right:0}
+  .auth .four b{font-family:var(--disp);font-weight:700;font-size:13px;letter-spacing:.2em;text-transform:uppercase;color:#E8A2B8;display:block;margin-bottom:10px}
+  .auth .four p{margin:0;font-size:15px;color:rgba(250,248,245,.76)}
+
+  /* split */
+  .split{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+  .split .panel{background:var(--paper-2);padding:34px}
+  .split .panel b{font-family:var(--body);font-weight:600;font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--claret);display:block;margin-bottom:12px}
+  .split .panel p{margin:0 0 14px;font-size:15.5px;color:var(--ink-2)}
+  .split .panel p:last-child{margin-bottom:0}
+
+  /* form */
+  form{display:grid;grid-template-columns:1fr 1fr;gap:26px 32px}
+  form .full{grid-column:1/-1}
+  label{display:block;font-size:11px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--ink-2);margin-bottom:8px}
+  input,select,textarea{width:100%;font:300 16px/1.5 var(--body);padding:10px 0;border:0;border-bottom:1px solid var(--rule);background:transparent;color:var(--ink);border-radius:0;transition:border-color .25s}
+  input:focus,select:focus,textarea:focus{outline:none;border-bottom-color:var(--claret)}
+  textarea{resize:vertical}
+  .done{grid-column:1/-1;border:1px solid var(--claret);padding:18px;display:none}
+  .done.show{display:block;animation:fade .4s}
+  .done b{font-size:11px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--claret)}
+  .done code{display:block;white-space:pre-wrap;font:400 13px/1.8 var(--body);margin-top:10px}
+
+  .ends{display:grid;grid-template-columns:repeat(3,1fr);gap:40px;border-top:1px solid var(--ink);padding-top:30px}
+  .ends h3{font-family:var(--body);font-weight:600;font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--claret);margin-bottom:12px}
+  .ends ul{list-style:none;margin:0;padding:0}
+  .ends li{padding:7px 0;border-bottom:1px solid var(--rule-soft);display:flex;justify-content:space-between;gap:12px;font-size:15px}
+  .ends p{margin:10px 0 0;font-size:14px;color:var(--ink-2)}
+  footer{padding:26px 0 56px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-2)}
+  .foot{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap}
+
+  .rv{opacity:0;transform:translateY(24px);transition:opacity .8s cubic-bezier(.19,1,.22,1),transform .8s cubic-bezier(.19,1,.22,1)}
+  .rv.in{opacity:1;transform:none}
+
+  @media (max-width:980px){
+    .open .sub{grid-template-columns:1fr;gap:18px}
+    .open .sub .right{text-align:left}
+    .tile,.tile.wide{grid-column:span 6}
+    .auth .four{grid-template-columns:1fr 1fr}
+    .auth .four div{border-right:0;padding-right:16px}
+    .split{grid-template-columns:1fr;gap:28px}
+    .ends{grid-template-columns:1fr}
+    form{grid-template-columns:1fr}
+    nav a:not(.cta){display:none}
+  }
+  @media (max-width:560px){
+    .wrap{padding:0 18px}
+    .tile,.tile.wide{grid-column:span 12}
+    .auth .four{grid-template-columns:1fr}
+    nav a.cta{padding:11px 16px;font-size:11.5px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{animation:none!important;transition:none!important}
+    .rv{opacity:1;transform:none}
+    .open h1 .ln i{transform:none}
+    .open .sub p,.open .sub .right{opacity:1}
+  }
+</style>
+</head>
+<body>
+
+<div class="notice"><div class="wrap">Preview mockup for Trendella, prepared by <b>CAEAutomations</b>. A design proposal, not a live site. Pieces and prices other than the Kate Spade bags are placeholders.</div></div>
+
+<header id="hd">
+  <div class="wrap bar">
+    <a class="logo" href="#top">Trendell<i>a</i></a>
+    <nav>
+      <a href="#new">New in</a>
+      <a href="#authentic">Authenticity</a>
+      <a href="#delivery">Delivery</a>
+      <a href="#reserve" class="cta"><span>Reserve a piece</span></a>
+    </nav>
+  </div>
+</header>
+
+<div class="open wrap" id="top">
+  <h1>
+    <span class="ln"><i>Style meets</i></span>
+    <span class="ln"><i>confidence.</i></span>
+  </h1>
+  <div class="sub">
+    <p>The latest trends, timeless elegance and statement pieces, from Diamond on the East Bank. Authentic designer bags, apparel, jewellery and watches.</p>
+    <div class="right">
+      <span class="tag" style="color:var(--ink-2)">Delivery across Guyana</span>
+      <div style="margin-top:12px"><a class="cta" href="#new"><span>See what's in</span></a></div>
+    </div>
+  </div>
+</div>
+
+<div class="mq">
+  <div class="mq-in">
+    <span>Authentic designer</span><span>Bags</span><span>Jewellery</span><span>Watches</span><span>Apparel</span><span>Delivery nationwide</span>
+    <span>Authentic designer</span><span>Bags</span><span>Jewellery</span><span>Watches</span><span>Apparel</span><span>Delivery nationwide</span>
+  </div>
+</div>
+
+<section id="new">
+  <div class="wrap">
+    <div class="head rv">
+      <div>
+        <span class="tag" style="color:var(--claret)">New in</span>
+        <h2>This week's pieces.</h2>
+      </div>
+      <p>Everything in one place, with the price on it, instead of scattered through a feed that resets every few days.</p>
+    </div>
+
+    <div class="look">
+      <a class="tile wide rv" href="#reserve">
+        <div class="img"><b>Photograph</b><span class="badge">Authentic</span></div>
+        <div class="cap"><div><h3>Kate Spade bag</h3><small>Authentic, perfect for Christmas or as a gift</small></div><span class="pr">G$ 20,000</span></div>
+      </a>
+      <a class="tile rv" href="#reserve">
+        <div class="img"><b>Photograph</b></div>
+        <div class="cap"><div><h3>Statement earrings</h3><small>Gold tone, several styles</small></div><span class="pr">G$ 4,500</span></div>
+      </a>
+      <a class="tile rv" href="#reserve">
+        <div class="img"><b>Photograph</b></div>
+        <div class="cap"><div><h3>Ladies' watch</h3><small>Boxed, with warranty card</small></div><span class="pr">G$ 18,000</span></div>
+      </a>
+      <a class="tile rv" href="#reserve">
+        <div class="img"><b>Photograph</b></div>
+        <div class="cap"><div><h3>Occasion dress</h3><small>Sizes small to extra large</small></div><span class="pr">G$ 12,000</span></div>
+      </a>
+      <a class="tile wide rv" href="#reserve">
+        <div class="img"><b>Photograph</b><span class="badge">Authentic</span></div>
+        <div class="cap"><div><h3>Designer crossbody</h3><small>One in stock, tags attached</small></div><span class="pr">G$ 26,000</span></div>
+      </a>
+    </div>
+
+    <p class="tag rv" style="margin-top:34px;color:var(--ink-2);letter-spacing:.1em;line-height:2;text-transform:none;font-weight:400;max-width:62ch">
+      Note for Trendella &mdash; the Kate Spade bag and its G$20,000 price are taken from your post on 28 November. Everything else here is a placeholder so you can see the layout. Send your real stock and the dark panels become your photographs.
+    </p>
+  </div>
+</section>
+
+<section class="auth" id="authentic">
+  <div class="wrap">
+    <span class="tag">The hard part</span>
+    <h2>Anyone can type the word authentic.</h2>
+    <div class="four">
+      <div class="rv"><b>01 Proof</b><p>Photographs of the tags, the serial, the dust bag and the box, on every single piece.</p></div>
+      <div class="rv"><b>02 Provenance</b><p>Where it came from, stated plainly. The question every buyer is too polite to ask.</p></div>
+      <div class="rv"><b>03 Returns</b><p>Your position written down once, so nobody has to ask what happens if.</p></div>
+      <div class="rv"><b>04 A real address</b><p>Diamond, East Bank Demerara, and a phone number. A page with an address is a business.</p></div>
+    </div>
+    <p style="margin-top:34px;max-width:60ch;color:rgba(250,248,245,.72)">
+      Selling a G$20,000 designer bag to somebody who has never met you is a trust problem before it is a sales problem. It is also the one thing a Facebook post physically cannot carry, and the main reason a site earns its keep for a business like yours.
+    </p>
+  </div>
+</section>
+
+<section id="delivery">
+  <div class="wrap split">
+    <div class="rv">
+      <span class="tag" style="color:var(--claret)">Delivery &amp; booking</span>
+      <h2 style="font-size:clamp(28px,4.4vw,46px);margin-top:14px;line-height:1">Your page already promises both.</h2>
+      <p style="color:var(--ink-2);margin-top:16px;max-width:42ch">Facebook lists delivery and online booking on your page. Both are real, and both currently happen by someone typing replies. That works until two people message at once on a Saturday.</p>
+    </div>
+    <div class="panel rv">
+      <b>What it becomes</b>
+      <p>A piece reserved from the page, held under the buyer's name, with the delivery address and the date captured at the same moment.</p>
+      <p>The request reaches you itemised. No working out which bag, what size, which village.</p>
+      <p>And it works at midnight, which is when most of this shopping actually happens.</p>
+    </div>
+  </div>
+</section>
+
+<section id="reserve">
+  <div class="wrap">
+    <div class="head rv">
+      <div>
+        <span class="tag" style="color:var(--claret)">Reserve</span>
+        <h2>Hold a piece.</h2>
+      </div>
+      <p>It reaches Trendella with the item, the size and the delivery address already on it.</p>
+    </div>
+    <form id="f" class="rv" novalidate>
+      <div><label for="item">Which piece</label><input id="item" type="text" placeholder="Kate Spade bag, statement earrings"></div>
+      <div><label for="size">Size or colour</label><input id="size" type="text" placeholder="If it applies"></div>
+      <div><label for="nm">Name</label><input id="nm" type="text" placeholder="Your name"></div>
+      <div><label for="ph">Phone or WhatsApp</label><input id="ph" type="tel" placeholder="6xx xxxx"></div>
+      <div><label for="how">Collection or delivery</label><select id="how"><option>Delivery</option><option>Collection from Diamond</option></select></div>
+      <div><label for="loc">Deliver to</label><input id="loc" type="text" placeholder="Village or address"></div>
+      <div class="full"><label for="msg">Anything else</label><textarea id="msg" rows="2" placeholder="Questions about authenticity, timing, gift wrapping"></textarea></div>
+      <div class="full"><button type="submit" class="cta"><span>Send reservation</span></button></div>
+      <div class="done" id="done"></div>
+    </form>
+  </div>
+</section>
+
+<section>
+  <div class="wrap ends">
+    <div class="rv">
+      <h3>Find us</h3>
+      <ul>
+        <li><span>Area</span><span>Diamond</span></li>
+        <li><span>Region</span><span>East Bank Demerara</span></li>
+        <li><span>Hours</span><span>Always open</span></li>
+      </ul>
+      <p><a href="tel:+5927116147">+592 711 6147</a> &mdash; phone and WhatsApp</p>
+    </div>
+    <div class="rv">
+      <h3>What we carry</h3>
+      <ul>
+        <li><span>Designer bags</span><span>Authentic</span></li>
+        <li><span>Apparel</span><span>&ndash;</span></li>
+        <li><span>Jewellery</span><span>&ndash;</span></li>
+        <li><span>Watches</span><span>&ndash;</span></li>
+      </ul>
+      <p>Send your full range and these fill in.</p>
+    </div>
+    <div class="rv">
+      <h3>Delivery</h3>
+      <ul>
+        <li><span>Areas</span><span>&ndash;</span></li>
+        <li><span>Charge</span><span>&ndash;</span></li>
+        <li><span>Timing</span><span>&ndash;</span></li>
+      </ul>
+      <p>Tell me where you deliver and what you charge and this stops being a question.</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap foot">
+    <span>Trendella &middot; Diamond, East Bank Demerara</span>
+    <span>Mockup by CAEAutomations</span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var hd = document.getElementById('hd');
+  addEventListener('scroll', function(){ hd.classList.toggle('stuck', scrollY > 8); }, {passive:true});
+
+  var items = [].slice.call(document.querySelectorAll('.rv'));
+  if (reduced || !('IntersectionObserver' in window)) {
+    items.forEach(function(el){ el.classList.add('in'); });
+  } else {
+    var io = new IntersectionObserver(function(es){
+      es.forEach(function(e){
+        if (!e.isIntersecting) return;
+        var sibs = [].slice.call(e.target.parentNode.children).filter(function(n){ return n.classList.contains('rv'); });
+        e.target.style.transitionDelay = Math.min(Math.max(sibs.indexOf(e.target),0) * 80, 400) + 'ms';
+        e.target.classList.add('in');
+        io.unobserve(e.target);
+      });
+    }, {rootMargin:'0px 0px -8% 0px', threshold:.1});
+    items.forEach(function(el){ io.observe(el); });
+  }
+
+  var f = document.getElementById('f'), done = document.getElementById('done');
+  f.addEventListener('submit', function(e){
+    e.preventDefault();
+    var v = function(id){ return (document.getElementById(id).value || '').trim(); };
+    var out = [
+      'RESERVATION — ' + document.getElementById('how').value,
+      'Piece: '  + (v('item') || '—'),
+      'Size: '   + (v('size') || '—'),
+      'Name: '   + (v('nm')   || '—'),
+      'Phone: '  + (v('ph')   || '—'),
+      'Address: '+ (v('loc')  || '—')
+    ];
+    if (v('msg')) out.push('Notes: ' + v('msg'));
+    done.className = 'done show';
+    done.innerHTML = '<b>On the live site this reaches your inbox and WhatsApp</b>';
+    var c = document.createElement('code');
+    c.textContent = out.join('\n');
+    done.appendChild(c);
+  });
+})();
+</script>
+</body>
+</html>
