@@ -400,7 +400,7 @@
       var sz=narrow?34+Math.random()*22:40+Math.random()*40, red=i%3===0;
       var w=document.createElement('div'); w.className='fl';
       w.style.left=(Math.random()*96)+'%'; w.style.width=w.style.height=sz+'px';
-      w.style.stroke=red?'#C8102E':'#161214'; w.style.opacity=red?.28:.16; w.style.strokeWidth=(2.2-sz/80)+'';
+      w.style.stroke=red?'#C8102E':'#161214'; w.style.opacity=red?.42:.24; w.style.strokeWidth=(2.2-sz/80)+'';
       w.style.animationDuration=(18+Math.random()*16)+'s'; w.style.animationDelay=(-Math.random()*30)+'s';
       w.innerHTML='<svg viewBox="0 0 64 64" style="animation-duration:'+(3+Math.random()*3)+'s">'+ICONS[i%ICONS.length]+'</svg>';
       fx.appendChild(w);
