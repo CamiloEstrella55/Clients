@@ -218,7 +218,8 @@
   @media (max-width:1020px){
     .grid{grid-template-columns:repeat(3,1fr)}
     .hero .wrap{grid-template-columns:1fr}
-    .fan{height:470px}
+    .fan{height:auto;width:100%;max-width:560px;aspect-ratio:1/1;margin:10px auto 0}
+    .fan .c{width:46%}
     .visit{grid-template-columns:1fr;padding:40px}
     .how{grid-template-columns:1fr}
   }
@@ -229,8 +230,8 @@
     .card h3{font-size:18px}
     .card .info{flex-direction:column;gap:2px}
     .card .ql{transform:none;padding:9px;font-size:12.5px}
-    .fan{height:380px}
-    .fan .c{width:60%}
+    .fan .c{width:50%}
+    .fan .tag{font-size:12px;padding:8px 12px}
     .modal{grid-template-columns:1fr}
     .modal .mi{aspect-ratio:1/1}
     .modal .mb{padding:26px}
