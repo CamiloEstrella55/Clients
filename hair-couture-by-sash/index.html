@@ -122,8 +122,8 @@
   .shade.hide{display:none}
   .shade.pop{animation:popin .55s var(--ease) both}
   @keyframes popin{from{opacity:0;transform:translateY(14px)}}
-  .shade .im{aspect-ratio:1;overflow:hidden;background:#fff}
-  .shade .im img{width:100%;height:100%;object-fit:cover;transition:transform 1s var(--ease)}
+  .shade .im{aspect-ratio:3/4;overflow:hidden;background:#fff}
+  .shade .im img{width:100%;height:100%;object-fit:cover;object-position:center top;transition:transform 1s var(--ease)}
   .shade:hover .im img{transform:scale(1.06)}
   .shade .bd{padding:16px}
   .shade .row{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
