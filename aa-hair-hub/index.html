@@ -267,7 +267,7 @@
         <svg viewBox="0 0 200 300" id="fig" aria-label="Length guide">
           <defs>
             <linearGradient id="hairg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FF4FB8"/><stop offset="1" stop-color="#3ED6EA"/></linearGradient>
-            <clipPath id="hcl"><rect id="hcr" x="0" y="0" width="200" height="190"/></clipPath>
+            <clipPath id="hcl"><rect id="hcr" x="0" y="0" width="200" height="300" style="transform-origin:0 0;transform:scaleY(.507);transition:transform .75s cubic-bezier(.19,1,.22,1)"/></clipPath>
           </defs>
           <g clip-path="url(#hcl)">
             <path d="M100 18c-30 0-46 22-46 50 0 30 4 60-2 100-6 40-8 80-6 120h108c2-40 0-80-6-120-6-40-2-70-2-100 0-28-16-50-46-50z" fill="url(#hairg)" opacity=".55"/>
@@ -376,11 +376,7 @@
   function setLen(l,fromTick){
     cur=l; $('gLen').innerHTML=l+'&#8243;'; $('gPlace').textContent=L[l].t;
     [].forEach.call(ticks.children,function(t){t.classList.toggle('on',+t.dataset.l===l)});
-    var to=L[l].y+6, from=+hr.getAttribute('height');
-    if(reduced){hr.setAttribute('height',to)} else {
-      cancelAnimationFrame(anim); var t0=performance.now();
-      (function step(t){var p=Math.min(1,(t-t0)/700), e=1-Math.pow(1-p,3); hr.setAttribute('height',from+(to-from)*e); if(p<1) anim=requestAnimationFrame(step)})(t0);
-    }
+    hr.style.transform='scaleY('+((L[l].y+6)/300).toFixed(3)+')';
     if(fromTick){ [].forEach.call(grid.children,function(c){c.classList.toggle('focus',+c.dataset.l===l)}) }
   }
 
