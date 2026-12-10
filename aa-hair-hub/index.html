@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A&amp;A Hair Hub</title>
+<meta name="description" content="A&A Hair Hub. 100% human hair wigs, bundles, closures and install essentials. Pick up at Parika Marketing Centre.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --night:#14091A; --night-2:#1E0F26; --night-3:#2A1634;
+    --pink:#FF4FB8; --pink-2:#FF8AD0; --cyan:#3ED6EA; --gold:#FFE34D;
+    --cream:#FBEFF6; --muted:#B9A4BF; --line:rgba(251,239,246,.14);
+    --disp:"Unbounded",Impact,sans-serif; --body:"Plus Jakarta Sans",Helvetica,Arial,sans-serif;
+    --ease:cubic-bezier(.19,1,.22,1);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  html,body{margin:0}
+  body{background:var(--night);color:var(--cream);font-family:var(--body);font-size:16px;line-height:1.6;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+  img{display:block;max-width:100%;height:auto}
+  a{color:inherit}
+  button{font:inherit;color:inherit;cursor:pointer}
+  .wrap{max-width:1220px;margin:0 auto;padding:0 26px}
+  h1,h2,h3{font-family:var(--disp);font-weight:700;margin:0;line-height:1.02;letter-spacing:-.02em}
+  .grad{background:linear-gradient(90deg,var(--pink),var(--pink-2) 45%,var(--cyan));-webkit-background-clip:text;background-clip:text;color:transparent}
+  :focus-visible{outline:2px solid var(--cyan);outline-offset:3px;border-radius:6px}
+
+  .notice{background:#0B050E;color:var(--muted);font-size:12.5px;border-bottom:1px solid var(--line)}
+  .notice .wrap{padding:9px 26px}
+  .notice b{color:var(--pink-2);font-weight:600}
+
+  header.top{position:sticky;top:0;z-index:60;background:rgba(20,9,26,.82);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+  .bar{display:flex;align-items:center;gap:16px;height:68px}
+  .logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:var(--disp);font-weight:800;font-size:19px;letter-spacing:-.01em;white-space:nowrap}
+  .logo .mk{width:36px;height:36px;border-radius:50%;background:radial-gradient(circle at 30% 30%,#B0267E,#5A1046);display:grid;place-items:center;box-shadow:0 0 0 2px rgba(255,79,184,.35),0 0 24px rgba(255,79,184,.45)}
+  .logo .mk svg{width:22px;height:22px}
+  .logo em{font-style:normal;color:var(--pink)}
+  nav{margin-left:auto;display:flex;align-items:center;gap:24px}
+  nav a{font-size:14px;font-weight:600;text-decoration:none;color:var(--muted);transition:color .2s}
+  nav a:hover{color:var(--cream)}
+
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;border:0;border-radius:999px;padding:15px 24px;font-weight:700;font-size:15px;text-decoration:none;
+       background:linear-gradient(90deg,var(--pink),#FF6FC6);color:#1A0718;box-shadow:0 0 0 0 rgba(255,79,184,.6),0 10px 30px -10px rgba(255,79,184,.8);transition:transform .35s var(--ease),box-shadow .35s}
+  .btn:hover{transform:translateY(-2px);box-shadow:0 0 0 6px rgba(255,79,184,.15),0 14px 34px -10px rgba(255,79,184,.9)}
+  .btn.ghost{background:transparent;color:var(--cream);box-shadow:inset 0 0 0 1.5px rgba(62,214,234,.7)}
+  .btn.ghost:hover{box-shadow:inset 0 0 0 1.5px var(--cyan),0 0 24px -4px rgba(62,214,234,.6)}
+  .btn svg{width:18px;height:18px}
+
+  /* hero */
+  .hero{position:relative;overflow:hidden;padding:60px 0 90px;isolation:isolate}
+  .hero::before{content:"";position:absolute;inset:-20%;z-index:-2;background:radial-gradient(40% 40% at 78% 38%,rgba(255,79,184,.32),transparent 70%),radial-gradient(35% 40% at 12% 85%,rgba(62,214,234,.18),transparent 70%)}
+  .strands{position:absolute;inset:0;z-index:-1;pointer-events:none;overflow:hidden;
+    -webkit-mask:linear-gradient(90deg,transparent,#000 15%,#000 85%,transparent);mask:linear-gradient(90deg,transparent,#000 15%,#000 85%,transparent)}
+  .strands svg{position:absolute;left:0;width:200%;height:220px;animation:flow linear infinite}
+  @keyframes flow{to{transform:translateX(-50%)}}
+  .hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center}
+  .pill{display:inline-flex;align-items:center;gap:9px;border:1px solid rgba(255,227,77,.45);color:var(--gold);border-radius:999px;padding:7px 14px;font-size:13px;font-weight:700;letter-spacing:.04em}
+  .pill i{width:7px;height:7px;border-radius:50%;background:var(--gold);box-shadow:0 0 10px var(--gold);animation:blink 1.6s ease-in-out infinite}
+  @keyframes blink{50%{opacity:.25}}
+  .hero h1{font-size:clamp(40px,6.4vw,84px);margin-top:20px;font-weight:800}
+  .hero h1 .l{display:block;overflow:hidden;padding-bottom:.05em}
+  .hero h1 .l>span{display:inline-block;transform:translateY(105%);animation:up 1s var(--ease) forwards}
+  .hero h1 .l:nth-child(2)>span{animation-delay:.1s}
+  .hero h1 .l:nth-child(3)>span{animation-delay:.2s}
+  @keyframes up{to{transform:none}}
+  .hero p.lead{font-size:18px;color:var(--muted);max-width:42ch;margin:22px 0 0;opacity:0;animation:fade .9s .5s forwards}
+  .hero .acts{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px;opacity:0;animation:fade .9s .65s forwards}
+  .stats{display:flex;gap:28px;flex-wrap:wrap;margin-top:34px;opacity:0;animation:fade .9s .8s forwards}
+  .stats b{display:block;font-family:var(--disp);font-size:26px;font-weight:700;color:var(--cream)}
+  .stats span{font-size:13px;color:var(--muted)}
+  @keyframes fade{to{opacity:1}}
+  .shot{position:relative;justify-self:center;width:min(420px,100%);opacity:0;animation:fade 1s .3s forwards}
+  .shot .ring{position:absolute;inset:-14px;border-radius:44% 56% 52% 48%/48% 44% 56% 52%;background:conic-gradient(from 0deg,var(--pink),var(--cyan),var(--pink-2),var(--pink));filter:blur(18px);opacity:.55;animation:spin 12s linear infinite}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  .shot .pic{position:relative;border-radius:44% 56% 52% 48%/48% 44% 56% 52%;overflow:hidden;aspect-ratio:4/5;border:2px solid rgba(255,138,208,.5);animation:morph 9s ease-in-out infinite}
+  @keyframes morph{50%{border-radius:56% 44% 46% 54%/52% 56% 44% 48%}}
+  .shot img{width:100%;height:100%;object-fit:cover;object-position:center 18%}
+  .shot .tag{position:absolute;left:-14px;bottom:36px;background:var(--night);border:1px solid var(--line);border-radius:16px;padding:12px 16px;box-shadow:0 16px 40px -16px #000;animation:float 5s ease-in-out infinite}
+  .shot .tag b{display:block;font-family:var(--disp);font-size:20px;color:var(--gold)}
+  .shot .tag span{font-size:12.5px;color:var(--muted)}
+  @keyframes float{50%{transform:translateY(-10px)}}
+
+  .ticker{border-top:1px solid var(--line);border-bottom:1px solid var(--line);overflow:hidden;padding:14px 0;background:var(--night-2)}
+  .ticker .in{display:flex;gap:30px;width:max-content;animation:slide 30s linear infinite}
+  .ticker span{font-family:var(--disp);font-size:15px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;white-space:nowrap;display:inline-flex;align-items:center;gap:30px;color:var(--muted)}
+  .ticker span:nth-child(3n+1){color:var(--pink-2)}
+  .ticker span::after{content:"";width:8px;height:8px;border-radius:50%;background:linear-gradient(135deg,var(--pink),var(--cyan))}
+  @keyframes slide{to{transform:translateX(-50%)}}
+
+  section{padding:96px 0}
+  .head{max-width:720px;margin-bottom:40px}
+  .head h2{font-size:clamp(32px,4.6vw,58px)}
+  .head p{color:var(--muted);margin:14px 0 0;max-width:56ch}
+
+  /* finder */
+  .finder{display:grid;grid-template-columns:340px 1fr;gap:40px;align-items:start}
+  .guide{position:sticky;top:92px;background:var(--night-2);border:1px solid var(--line);border-radius:28px;padding:22px 22px 18px}
+  .guide .lab{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:6px}
+  .guide .lab b{font-family:var(--disp);font-size:30px;font-weight:700}
+  .guide .lab span{font-size:13px;color:var(--muted);text-align:right}
+  .guide svg{width:100%;height:auto;display:block}
+  .tick{cursor:pointer}
+  .tick text{font-family:var(--disp);font-size:9px;fill:var(--muted);transition:fill .3s}
+  .tick line{stroke:rgba(251,239,246,.25);stroke-width:1;stroke-dasharray:2 3;transition:stroke .3s}
+  .tick.on text{fill:var(--gold)}
+  .tick.on line{stroke:var(--gold);stroke-dasharray:none}
+  .guide small{display:block;font-size:12px;color:var(--muted);margin-top:4px}
+  .tex{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
+  .tex button{border:1px solid var(--line);background:var(--night-2);border-radius:999px;padding:10px 17px;font-weight:600;font-size:14px;transition:all .3s var(--ease)}
+  .tex button:hover{border-color:var(--pink-2)}
+  .tex button[aria-pressed="true"]{background:var(--cream);color:var(--night);border-color:var(--cream)}
+  .wigs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+  .wig{background:var(--night-2);border:1px solid var(--line);border-radius:24px;overflow:hidden;transition:transform .5s var(--ease),border-color .4s,box-shadow .4s}
+  .wig:hover,.wig.focus{transform:translateY(-5px);border-color:rgba(255,79,184,.6);box-shadow:0 20px 50px -24px rgba(255,79,184,.7)}
+  .wig.hide{display:none}
+  .wig.pop{animation:pop .55s var(--ease) both}
+  @keyframes pop{from{opacity:0;transform:translateY(16px) scale(.97)}}
+  .wig .im{position:relative;aspect-ratio:1/1;overflow:hidden}
+  .wig .im img{width:100%;height:100%;object-fit:cover;object-position:center 12%;transition:transform 1.1s var(--ease)}
+  .wig:hover .im img{transform:scale(1.06)}
+  .wig .len{position:absolute;left:14px;top:14px;background:rgba(20,9,26,.82);backdrop-filter:blur(6px);border:1px solid rgba(255,227,77,.5);color:var(--gold);border-radius:999px;padding:6px 12px;font-family:var(--disp);font-size:13px;font-weight:700}
+  .wig .bd{padding:18px 18px 20px}
+  .wig .row{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
+  .wig h3{font-size:18px;font-weight:700}
+  .wig .pr{font-family:var(--disp);font-size:19px;color:var(--pink-2);white-space:nowrap}
+  .wig .meta{font-size:13.5px;color:var(--muted);margin-top:4px}
+  .wig .acts{display:flex;gap:8px;margin-top:14px}
+  .wig .acts a,.wig .acts button{flex:1;text-align:center;border-radius:999px;padding:11px 10px;font-weight:700;font-size:13.5px;text-decoration:none;border:0}
+  .wig .acts button{background:transparent;color:var(--cream);box-shadow:inset 0 0 0 1px var(--line)}
+  .wig .acts button:hover{box-shadow:inset 0 0 0 1px var(--cyan)}
+  .wig .acts a{background:var(--pink);color:#1A0718}
+  .wig .acts a:hover{background:var(--pink-2)}
+
+  /* closure 101 */
+  .lace{display:grid;grid-template-columns:1fr 1.2fr;gap:44px;align-items:center;background:linear-gradient(135deg,var(--night-2),var(--night-3));border:1px solid var(--line);border-radius:32px;padding:44px}
+  .lace h2{font-size:clamp(28px,3.6vw,44px)}
+  .lace p{color:var(--muted);margin:14px 0 0}
+  .sizes{display:flex;align-items:flex-end;justify-content:center;gap:26px;flex-wrap:wrap}
+  .sz{display:flex;flex-direction:column;align-items:center;gap:10px;cursor:default}
+  .sz .sq{border:2px dashed rgba(255,138,208,.7);border-radius:10px;background:rgba(255,79,184,.08);position:relative;transition:transform .5s var(--ease),background .4s,border-color .4s}
+  .sz:hover .sq{transform:translateY(-6px) scale(1.05);background:rgba(255,79,184,.2);border-color:var(--pink);border-style:solid}
+  .sz .sq::after{content:"";position:absolute;left:50%;top:12%;bottom:12%;width:2px;margin-left:-1px;background:linear-gradient(var(--cyan),transparent);opacity:.8}
+  .sz b{font-family:var(--disp);font-size:20px}
+  .sz span{font-size:12.5px;color:var(--muted);text-align:center;max-width:15ch}
+
+  /* kit */
+  .kit{display:grid;grid-template-columns:1fr 1fr;gap:44px;align-items:start}
+  .chips{display:flex;flex-wrap:wrap;gap:10px}
+  .chips button{display:inline-flex;align-items:center;gap:9px;border:1px solid var(--line);background:var(--night-2);border-radius:14px;padding:12px 16px;font-weight:600;font-size:14.5px;transition:all .3s var(--ease)}
+  .chips button svg{width:16px;height:16px;stroke:var(--muted);fill:none;stroke-width:2;transition:stroke .3s}
+  .chips button:hover{border-color:var(--pink-2)}
+  .chips button[aria-pressed="true"]{background:rgba(255,79,184,.14);border-color:var(--pink)}
+  .chips button[aria-pressed="true"] svg{stroke:var(--pink)}
+  .kit .note{color:var(--muted);font-size:14px;margin-top:16px}
+  .flyer{border-radius:50%;overflow:hidden;width:min(360px,100%);aspect-ratio:1;justify-self:center;box-shadow:0 0 0 1px var(--line),0 30px 80px -30px rgba(255,79,184,.6);animation:float 6s ease-in-out infinite}
+  .flyer img{width:100%;height:100%;object-fit:cover}
+
+  /* christmas */
+  .xmas{position:relative;overflow:hidden;border-radius:32px;padding:46px;background:radial-gradient(60% 120% at 90% 50%,rgba(255,227,77,.18),transparent 60%),linear-gradient(120deg,#3A0F35,#1E0F26);border:1px solid rgba(255,227,77,.25);display:grid;grid-template-columns:auto 1fr auto;gap:34px;align-items:center}
+  .xmas .count{font-family:var(--disp);font-size:clamp(56px,8vw,96px);font-weight:800;line-height:.85;color:var(--gold);text-shadow:0 0 30px rgba(255,227,77,.35)}
+  .xmas .count small{display:block;font-size:13px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-top:8px;text-shadow:none}
+  .xmas h2{font-size:clamp(24px,3vw,38px)}
+  .xmas p{color:var(--muted);margin:8px 0 0}
+
+  .visit{display:grid;grid-template-columns:1.2fr 1fr;gap:40px;border-top:1px solid var(--line);padding-top:34px}
+  .visit h2{font-size:clamp(30px,4vw,50px)}
+  .visit dt{font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--pink-2)}
+  .visit dd{margin:4px 0 18px;font-size:17px}
+  .visit dd a{text-decoration:none;border-bottom:1px solid rgba(62,214,234,.6)}
+  footer{padding:30px 0 50px;font-size:13px;color:var(--muted)}
+  footer .wrap{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
+
+  .rv{opacity:0;transform:translateY(28px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+  .rv.in{opacity:1;transform:none}
+
+  @media (max-width:1020px){
+    .hero .wrap{grid-template-columns:1fr}
+    .shot{width:min(360px,86%)}
+    .finder{grid-template-columns:1fr}
+    .guide{position:relative;top:0;display:grid;grid-template-columns:180px 1fr;gap:18px;align-items:center}
+    .lace,.kit,.visit{grid-template-columns:1fr}
+    .xmas{grid-template-columns:1fr;text-align:left}
+  }
+  @media (max-width:640px){
+    .wrap{padding:0 16px}
+    nav a:not(.btn){display:none}
+    nav .btn{padding:10px 14px;font-size:13px}
+    .logo{font-size:16px}
+    section{padding:70px 0}
+    .guide{grid-template-columns:130px 1fr;padding:16px}
+    .guide .lab b{font-size:24px}
+    .wigs{gap:12px}
+    .wig .bd{padding:12px}
+    .wig h3{font-size:14.5px}
+    .wig .pr{font-size:15px}
+    .wig .acts{flex-direction:column}
+    .wig .acts a,.wig .acts button{font-size:12.5px;padding:9px 8px}
+    .lace,.xmas{padding:26px;border-radius:24px}
+    .sizes{gap:16px}
+    .stats{gap:20px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *,*::before,*::after{animation:none!important;transition:none!important}
+    .hero h1 .l>span{transform:none}
+    .hero p.lead,.hero .acts,.stats,.shot{opacity:1}
+    .rv{opacity:1;transform:none}
+  }
+</style>
+</head>
+<body>
+
+<div class="notice"><div class="wrap">Preview made for A&amp;A Hair Hub by <b>CAEAutomations</b>. Photos, lengths and prices are A&amp;A's own, from your Facebook page.</div></div>
+
+<header class="top">
+  <div class="wrap bar">
+    <a class="logo" href="#top"><span class="mk"><svg viewBox="0 0 24 24" fill="none" stroke="#FF8AD0" stroke-width="1.8" stroke-linecap="round"><path d="M14 4c-4 0-7 3-7 7 0 3 1 5 3 6"/><path d="M14 4c3 1 4 4 3 7-1 4-4 8-9 9"/><path d="M12 8c2 2 2 6-1 10"/></svg></span>A&amp;A <em>Hair Hub</em></a>
+    <nav>
+      <a href="#wigs">Wigs</a>
+      <a href="#lace">Lace guide</a>
+      <a href="#kit">Install kit</a>
+      <a class="btn" style="padding:11px 18px;font-size:14px" href="https://wa.me/5926941123" target="_blank" rel="noopener">WhatsApp</a>
+    </nav>
+  </div>
+</header>
+
+<div class="hero" id="top">
+  <div class="strands" id="strands" aria-hidden="true"></div>
+  <div class="wrap">
+    <div>
+      <span class="pill"><i></i>Ready for pick up in Parika</span>
+      <h1>
+        <span class="l"><span>100% human</span></span>
+        <span class="l"><span>hair wigs,</span></span>
+        <span class="l"><span class="grad">made to turn heads.</span></span>
+      </h1>
+      <p class="lead">Lace front wigs, bundles, closures, frontals and everything you need for the install, at Parika Marketing Centre.</p>
+      <div class="acts">
+        <a class="btn" href="#wigs">Find my wig<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a class="btn ghost" href="https://wa.me/5926941123" target="_blank" rel="noopener">WhatsApp 694-1123</a>
+      </div>
+      <div class="stats"><div><b>8</b><span>styles in stock</span></div><div><b>12&ndash;30&Prime;</b><span>lengths</span></div><div><b>100%</b><span>human hair</span></div></div>
+    </div>
+    <div class="shot" aria-hidden="true">
+      <div class="ring"></div>
+      <div class="pic"><img src="img/body-wave-30.jpg" alt=""></div>
+      <div class="tag"><b>G$45,000</b><span>30&Prime; body wave</span></div>
+    </div>
+  </div>
+</div>
+
+<div class="ticker" aria-hidden="true"><div class="in">
+  <span>Lace front wigs</span><span>Bundles</span><span>Closures</span><span>Frontals</span><span>Melting spray</span><span>Lace glue</span><span>Wax sticks</span><span>Bonnets</span><span>Lashes</span>
+  <span>Lace front wigs</span><span>Bundles</span><span>Closures</span><span>Frontals</span><span>Melting spray</span><span>Lace glue</span><span>Wax sticks</span><span>Bonnets</span><span>Lashes</span>
+</div></div>
+
+<section id="wigs">
+  <div class="wrap">
+    <div class="head rv">
+      <h2>Find your <span class="grad">length.</span></h2>
+      <p>Not sure what 18 inches looks like on you? Tap any wig and the guide shows roughly where it falls.</p>
+    </div>
+    <div class="finder">
+      <aside class="guide rv">
+        <svg viewBox="0 0 200 300" id="fig" aria-label="Length guide">
+          <defs>
+            <linearGradient id="hairg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FF4FB8"/><stop offset="1" stop-color="#3ED6EA"/></linearGradient>
+            <clipPath id="hcl"><rect id="hcr" x="0" y="0" width="200" height="190"/></clipPath>
+          </defs>
+          <g clip-path="url(#hcl)">
+            <path d="M100 18c-30 0-46 22-46 50 0 30 4 60-2 100-6 40-8 80-6 120h108c2-40 0-80-6-120-6-40-2-70-2-100 0-28-16-50-46-50z" fill="url(#hairg)" opacity=".55"/>
+          </g>
+          <ellipse cx="100" cy="58" rx="26" ry="32" fill="#2A1634" stroke="#FBEFF6" stroke-opacity=".55" stroke-width="1.4"/>
+          <path d="M90 88v14M110 88v14" stroke="#FBEFF6" stroke-opacity=".55" stroke-width="1.4"/>
+          <path d="M90 101c-14 2-30 6-36 14-6 10-6 40-4 70 2 30 6 60 10 100M110 101c14 2 30 6 36 14 6 10 6 40 4 70-2 30-6 60-10 100" fill="none" stroke="#FBEFF6" stroke-opacity=".55" stroke-width="1.4"/>
+          <path d="M70 195c10 6 50 6 60 0" fill="none" stroke="#FBEFF6" stroke-opacity=".3" stroke-width="1.2"/>
+          <g id="ticks"></g>
+        </svg>
+        <div>
+          <div class="lab"><b id="gLen">18&Prime;</b><span id="gPlace">about chest length</span></div>
+          <small>A rough guide. Where hair falls depends on your height.</small>
+        </div>
+      </aside>
+      <div>
+        <div class="tex" role="group" aria-label="Filter by texture" id="tex"></div>
+        <div class="wigs" id="wigGrid"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="lace" style="padding-top:10px">
+  <div class="wrap">
+    <div class="lace rv">
+      <div>
+        <h2>4&times;4, 5&times;5 or <span class="grad">6&times;4?</span></h2>
+        <p>The numbers are the size of the lace in inches. The bigger the lace, the more room you have to part your hair where you like. Hover each one to compare.</p>
+      </div>
+      <div class="sizes" id="sizes"></div>
+    </div>
+  </div>
+</section>
+
+<section id="kit" style="padding-top:10px">
+  <div class="wrap kit">
+    <div class="rv">
+      <div class="head" style="margin-bottom:24px">
+        <h2>Everything for <span class="grad">the install.</span></h2>
+        <p>Tick what you need and send the whole list to A&amp;A in one message.</p>
+      </div>
+      <div class="chips" id="kitChips"></div>
+      <div style="margin-top:22px"><a class="btn" id="kitGo" target="_blank" rel="noopener">Ask about these</a></div>
+      <p class="note">Prices for these are on request. A&amp;A will reply with what is in stock.</p>
+    </div>
+    <div class="flyer rv"><img src="img/aa-flyer.jpg" alt="A&A Hair Hub flyer listing their products" loading="lazy"></div>
+  </div>
+</section>
+
+<section style="padding-top:10px">
+  <div class="wrap">
+    <div class="xmas rv" id="xmas">
+      <div class="count"><span id="xDays">16</span><small>days to Christmas</small></div>
+      <div><h2>Get your Christmas wig early.</h2><p>Pick your style now and collect it in Parika before the rush.</p></div>
+      <a class="btn" href="https://wa.me/5926941123?text=Hi%20A%26A!%20I%27d%20like%20to%20get%20my%20Christmas%20wig." target="_blank" rel="noopener">Reserve mine</a>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:20px">
+  <div class="wrap visit rv">
+    <div><h2>Come see the hair <span class="grad">in person.</span></h2></div>
+    <dl>
+      <dt>Pick up</dt><dd>Parika Marketing Centre, Parika</dd>
+      <dt>Call or WhatsApp</dt><dd><a href="https://wa.me/5926941123" target="_blank" rel="noopener">694-1123</a></dd>
+      <dt>Follow</dt><dd><a href="https://www.facebook.com/profile.php?id=61584502258621" target="_blank" rel="noopener">Facebook</a></dd>
+    </dl>
+  </div>
+</section>
+
+<footer><div class="wrap"><span>A&amp;A Hair Hub &middot; Parika Marketing Centre</span><span>Preview by CAEAutomations</span></div></footer>
+
+<script>
+(function(){
+  var WA='5926941123';
+  var reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var $=function(id){return document.getElementById(id)};
+  var fmt=function(n){return 'G$'+n.toLocaleString('en-US')};
+  var wa=function(t){return 'https://wa.me/'+WA+'?text='+encodeURIComponent(t)};
+
+  /* flowing hair strands behind the hero */
+  (function(){
+    var box=$('strands'), cols=['#FF4FB8','#FF8AD0','#3ED6EA','#FF4FB8','#3ED6EA','#FF8AD0'];
+    for(var i=0;i<6;i++){
+      var amp=18+i*7, wl=300+i*60, y=110, d='M0 '+y;
+      for(var x=0;x<=2400;x+=wl/2){ d+=' Q '+(x+wl/4)+' '+(y+(((x/(wl/2))%2)?amp:-amp))+' '+(x+wl/2)+' '+y; }
+      var s=document.createElementNS('http://www.w3.org/2000/svg','svg');
+      s.setAttribute('viewBox','0 0 2400 220'); s.setAttribute('preserveAspectRatio','none');
+      s.style.top=(8+i*14)+'%'; s.style.opacity=(.16+(i%3)*.08); s.style.animationDuration=(reduced?0:(26+i*7))+'s';
+      if(i%2) s.style.animationDirection='reverse';
+      s.innerHTML='<path d="'+d+'" fill="none" stroke="'+cols[i]+'" stroke-width="'+(1.2+(i%3)*.6)+'" stroke-linecap="round"/>';
+      box.appendChild(s);
+    }
+  })();
+
+  /* length guide */
+  var L={12:{y:84,t:'about chin length'},14:{y:104,t:'about shoulder length'},16:{y:122,t:'just below the shoulders'},18:{y:146,t:'about chest length'},24:{y:200,t:'about mid-back'},26:{y:222,t:'about waist length'},30:{y:262,t:'about hip length'}};
+  var ticks=$('ticks'), cur=18, anim=null, hr=$('hcr');
+  Object.keys(L).forEach(function(k){
+    var g=document.createElementNS('http://www.w3.org/2000/svg','g'); g.setAttribute('class','tick'); g.dataset.l=k;
+    g.innerHTML='<line x1="20" x2="180" y1="'+L[k].y+'" y2="'+L[k].y+'"/><text x="183" y="'+(L[k].y+3)+'">'+k+'&#8243;</text>';
+    g.addEventListener('click',function(){setLen(+k,true)});
+    ticks.appendChild(g);
+  });
+  function setLen(l,fromTick){
+    cur=l; $('gLen').innerHTML=l+'&#8243;'; $('gPlace').textContent=L[l].t;
+    [].forEach.call(ticks.children,function(t){t.classList.toggle('on',+t.dataset.l===l)});
+    var to=L[l].y+6, from=+hr.getAttribute('height');
+    if(reduced){hr.setAttribute('height',to)} else {
+      cancelAnimationFrame(anim); var t0=performance.now();
+      (function step(t){var p=Math.min(1,(t-t0)/700), e=1-Math.pow(1-p,3); hr.setAttribute('height',from+(to-from)*e); if(p<1) anim=requestAnimationFrame(step)})(t0);
+    }
+    if(fromTick){ [].forEach.call(grid.children,function(c){c.classList.toggle('focus',+c.dataset.l===l)}) }
+  }
+
+  /* wigs */
+  var W=[
+    {id:'straight-bob-12',l:12,t:'straight',n:'Straight bob',c:'6×4 closure',p:20000},
+    {id:'side-part-bob-14',l:14,t:'straight',n:'Side-part bob',c:null,p:23000},
+    {id:'curly-14',l:14,t:'curly',n:'Curly',c:'5×5 closure',p:26000},
+    {id:'highlight-wave-16',l:16,t:'wave',n:'Highlight body wave',c:null,p:34000},
+    {id:'body-wave-18',l:18,t:'wave',n:'Body wave',c:'4×4 closure',p:32000},
+    {id:'straight-24',l:24,t:'straight',n:'Straight',c:null,p:53000},
+    {id:'deep-curl-26',l:26,t:'curly',n:'Deep curl',c:null,p:39000},
+    {id:'body-wave-30',l:30,t:'wave',n:'Body wave',c:null,p:45000}
+  ];
+  var TEX={all:'All wigs',straight:'Straight',wave:'Body wave',curly:'Curly'}, ct='all', grid=$('wigGrid'), tx=$('tex');
+  Object.keys(TEX).forEach(function(k,i){var b=document.createElement('button');b.textContent=TEX[k];b.setAttribute('aria-pressed',i?'false':'true');
+    b.onclick=function(){ct=k;[].forEach.call(tx.children,function(o){o.setAttribute('aria-pressed',o===b?'true':'false')});
+      [].forEach.call(grid.children,function(c){var show=k==='all'||c.dataset.t===k;c.classList.toggle('hide',!show);c.classList.remove('focus');c.classList.add('in');
+        if(show&&!reduced){c.classList.remove('pop');void c.offsetWidth;c.classList.add('pop')}})};
+    tx.appendChild(b)});
+  W.forEach(function(w){
+    var el=document.createElement('article'); el.className='wig rv'; el.dataset.l=w.l; el.dataset.t=w.t;
+    el.innerHTML='<div class="im"><span class="len">'+w.l+'&#8243;</span><img src="img/'+w.id+'.jpg" alt="'+w.l+' inch '+w.n.toLowerCase()+' wig" loading="lazy"></div>'+
+      '<div class="bd"><div class="row"><h3>'+w.n+'</h3><span class="pr">'+fmt(w.p)+'</span></div>'+
+      '<div class="meta">'+w.l+' inches'+(w.c?' &middot; '+w.c:'')+' &middot; 100% human hair</div>'+
+      '<div class="acts"><button type="button">See the length</button><a target="_blank" rel="noopener" href="'+wa("Hi A&A! I'd like the "+w.l+'" '+w.n.toLowerCase()+' wig'+(w.c?' ('+w.c+')':'')+' for '+fmt(w.p)+'. Is it available for pick up?')+'">Reserve</a></div></div>';
+    el.querySelector('button').onclick=function(){setLen(w.l);[].forEach.call(grid.children,function(c){c.classList.toggle('focus',c===el)});
+      if(innerWidth<1020) $('fig').scrollIntoView({behavior:reduced?'auto':'smooth',block:'center'})};
+    el.addEventListener('mouseenter',function(){if(matchMedia('(pointer:fine)').matches) setLen(w.l)});
+    grid.appendChild(el);
+  });
+  setLen(18);
+
+  /* lace sizes */
+  var S=[{n:'4×4',w:4,h:4,t:'A natural part in the middle'},{n:'5×5',w:5,h:5,t:'More room to move your part'},{n:'6×4',w:6,h:4,t:'The widest part, side to side'}], sz=$('sizes'), u=innerWidth<640?13:18;
+  S.forEach(function(s){var d=document.createElement('div');d.className='sz';
+    d.innerHTML='<div class="sq" style="width:'+(s.w*u)+'px;height:'+(s.h*u)+'px"></div><b>'+s.n+'</b><span>'+s.t+'</span>';sz.appendChild(d)});
+
+  /* install kit */
+  var KIT=['Lace front wigs','Bundles','Closures','Frontals','Lace glue','Melting spray','Wax stick','Melting bands','Wig caps','Bonnets','Lashes'], kc=$('kitChips'), picked=[];
+  var tickSvg='<svg viewBox="0 0 24 24"><path d="M5 12l5 5L19 7"/></svg>';
+  KIT.forEach(function(k){var b=document.createElement('button');b.type='button';b.setAttribute('aria-pressed','false');b.innerHTML=tickSvg+k;
+    b.onclick=function(){var on=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',on?'true':'false');
+      picked=[].filter.call(kc.children,function(x){return x.getAttribute('aria-pressed')==='true'}).map(function(x){return x.textContent});kit()};kc.appendChild(b)});
+  function kit(){var g=$('kitGo'); g.href=wa("Hi A&A! Do you have these in stock, and how much are they?\n"+picked.map(function(p){return '- '+p}).join('\n'));
+    g.style.opacity=picked.length?1:.45; g.style.pointerEvents=picked.length?'auto':'none'; g.textContent=picked.length?'Ask about these '+picked.length:'Tick what you need'}
+  kit();
+
+  /* christmas countdown, only in season */
+  (function(){var now=new Date(), x=new Date(now.getFullYear(),11,25), d=Math.ceil((x-now)/864e5);
+    if(now.getMonth()<10||d<=0){$('xmas').parentNode.parentNode.style.display='none'} else $('xDays').textContent=d})();
+
+  /* reveals */
+  var rv=[].slice.call(document.querySelectorAll('.rv'));
+  if(reduced||!('IntersectionObserver' in window)) rv.forEach(function(e){e.classList.add('in')});
+  else{var io=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;
+      var sib=[].slice.call(e.target.parentNode.children).filter(function(n){return n.classList.contains('rv')});
+      e.target.style.transitionDelay=Math.min(Math.max(sib.indexOf(e.target),0)*70,420)+'ms'; e.target.classList.add('in'); io.unobserve(e.target)})},
+      {rootMargin:'0px 0px -8% 0px',threshold:.06}); rv.forEach(function(e){io.observe(e)})}
+})();
+</script>
+</body>
+</html>
