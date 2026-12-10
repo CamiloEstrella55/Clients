@@ -157,8 +157,8 @@
   .phslot img{width:100%;height:100%;object-fit:cover}
   .phslot span{font-size:3.2cqw;color:var(--muted);text-align:center;font-weight:600;padding:2cqw;line-height:1.25}
   .txt{text-align:center;min-width:0}
-  .txt .t{font-family:var(--script);font-size:10.5cqw;line-height:.95;color:var(--oc,#B3142B);word-wrap:break-word}
-  .txt .n{font-family:var(--disp);font-size:5.2cqw;margin-top:2cqw;color:var(--berry);word-wrap:break-word}
+  .txt .t{font-family:var(--script);font-size:10.5cqw;line-height:.95;color:var(--oc,#B3142B);overflow:hidden}
+  .txt .n{font-family:var(--disp);font-size:5.2cqw;margin-top:2cqw;color:var(--berry);overflow:hidden}
   .txt .m{font-size:2.9cqw;line-height:1.35;margin-top:2cqw;color:var(--muted);word-wrap:break-word}
   .txt .rule{height:.4cqw;width:40%;margin:2.2cqw auto 0;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
   .motif{position:absolute;width:15cqw;height:15cqw;z-index:2;pointer-events:none;filter:drop-shadow(0 .6cqw .8cqw rgba(0,0,0,.25))}
@@ -503,12 +503,18 @@
   $('pPhoto').addEventListener('change',function(e){var f=e.target.files&&e.target.files[0];if(!f)return;
     if(S.photo)URL.revokeObjectURL(S.photo);S.photo=URL.createObjectURL(f);
     $('uplT').innerHTML='Photo added<small>'+f.name.replace(/[<>&]/g,'')+'. Send it to Kippy\'s after you order.</small>';render();puff()});
+  /* shrink a line until its longest word fits, so words never break mid-way */
+  function fit(el,max){var s=max; el.style.fontSize=s+'cqw';
+    while(el.scrollWidth>el.clientWidth+1 && s>3){s-=.25; el.style.fontSize=s+'cqw'}}
+  addEventListener('resize',function(){fit($('plT'),10.5); fit($('plN'),5.2)});
+  if(document.fonts&&document.fonts.ready) document.fonts.ready.then(function(){fit($('plT'),10.5); fit($('plN'),5.2)});
   function render(){
     pl.style.setProperty('--fab',S.f.v);
     $('plT').textContent=S.o.t; pl.style.setProperty('--oc',S.o.c);
     $('plN').textContent=$('pName').value||' ';
     $('plM').textContent=$('pMsg').value;
     $('mA').innerHTML=MOT[S.o.k]; $('mB').innerHTML=MOT[S.o.k];
+    fit($('plT'),10.5); fit($('plN'),5.2);
     var ph=$('plPh'); ph.innerHTML=S.photo?'<img alt="Your photo" src="'+S.photo+'">':'<span>Your photo here</span>';
     var d=$('pDate').value;
     var msg="Hi Kippy's! I'd like a custom throw pillow (40x40 cm, G$6,800):\n"+
