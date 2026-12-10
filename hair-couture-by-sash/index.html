@@ -261,7 +261,7 @@
     <div class="issue"><span>Rose Hall Edition</span><span class="live"><i></i>Pre-orders now open</span><span>Hair &middot; Shoes &middot; Shades</span></div>
     <div class="cv">
       <div class="lines">
-        <a class="line" href="#shoes" style="animation-delay:.5s;text-decoration:none"><small>The shoe edit</small><b>Bow flats in four colours</b><p>Sizes 35 to 43, from G$3,400</p></a>
+        <a class="line" href="#shoes" style="animation-delay:.5s;text-decoration:none"><small>The shoe edit</small><b>Bow slingbacks in four colours</b><p>Sizes 35 to 43, from G$3,400</p></a>
         <a class="line" href="#shades" style="animation-delay:.65s;text-decoration:none"><small>Shades by the pack</small><b>From G$600 a pair</b><p>Packs for women and for men</p></a>
       </div>
       <div class="hero-shot">
@@ -321,12 +321,11 @@
     <div class="hair rv">
       <div class="l">
         <h2>Hair <em>couture.</em></h2>
-        <p>Where the name started. Tell Sash what you have in mind and when you would like to come in, and she will get back to you to confirm.</p>
+        <p>Hair comes first in the name. Tell Sash what you have in mind and when you would like to come in, and she will get back to you to confirm.</p>
         <svg viewBox="0 0 200 200"><path d="M40 190c0-60 20-100 60-130s50-50 50-60"/><path d="M60 190c0-50 25-90 60-115s40-45 42-60"/><path d="M80 190c2-40 25-75 55-95s32-40 34-55"/><path d="M100 190c4-30 25-60 50-75s26-30 28-45"/></svg>
       </div>
       <form id="hairForm" novalidate>
-        <div><label>What would you like?</label><div class="chips" id="hairChips"><button type="button" aria-pressed="false">Install</button><button type="button" aria-pressed="false">Styling</button><button type="button" aria-pressed="false">Braids</button><button type="button" aria-pressed="false">Colour</button><button type="button" aria-pressed="false">Treatment</button></div></div>
-        <div><label for="hNote">Tell Sash more</label><textarea class="field" id="hNote" placeholder="The look you want, hair length, anything she should know"></textarea></div>
+        <div><label for="hNote">What would you like?</label><textarea class="field" id="hNote" placeholder="Describe the look you want, or send a photo after"></textarea></div>
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px">
           <div><label for="hName">Your name</label><input class="field" id="hName" placeholder="Name"></div>
           <div><label for="hDay">Preferred day</label><input class="field" id="hDay" type="date"></div>
@@ -460,13 +459,10 @@
   render();
 
   /* hair booking */
-  var hc=$('hairChips'), picks=[];
-  [].forEach.call(hc.children,function(b){b.onclick=function(){var on=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',on?'true':'false');
-    picks=[].filter.call(hc.children,function(x){return x.getAttribute('aria-pressed')==='true'}).map(function(x){return x.textContent});hair()}});
   ['hNote','hName','hDay'].forEach(function(id){$(id).addEventListener('input',hair)});
   var tm=new Date(); $('hDay').min=tm.toISOString().slice(0,10);
   function hair(){var d=$('hDay').value;
-    var msg='Hi Sash! I would like to book a hair appointment.'+(picks.length?'\nService: '+picks.join(', '):'')+($('hNote').value.trim()?'\nDetails: '+$('hNote').value.trim():'')+(d?'\nPreferred day: '+new Date(d+'T12:00').toDateString():'')+($('hName').value.trim()?'\nName: '+$('hName').value.trim():'');
+    var msg='Hi Sash! I would like to book a hair appointment.'+($('hNote').value.trim()?'\nDetails: '+$('hNote').value.trim():'')+(d?'\nPreferred day: '+new Date(d+'T12:00').toDateString():'')+($('hName').value.trim()?'\nName: '+$('hName').value.trim():'');
     $('hairGo').href=wa(msg)}
   hair();
 
