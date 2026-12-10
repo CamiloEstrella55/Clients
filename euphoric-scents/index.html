@@ -38,7 +38,8 @@
   .brand b{font-family:var(--disp);font-weight:400;font-size:26px;letter-spacing:.08em}
   .brand small{display:block;font-size:10px;letter-spacing:.3em;text-transform:uppercase;color:var(--gold);margin-top:-2px}
   nav{margin-left:auto;display:flex;align-items:center;gap:26px}
-  nav a{font-size:13.5px;font-weight:600;letter-spacing:.04em;text-decoration:none;color:var(--muted);transition:color .2s}
+  nav a{font-size:13.5px;font-weight:600;letter-spacing:.04em;text-decoration:none;color:var(--muted);transition:color .2s;white-space:nowrap}
+  @media (max-width:900px){nav a{display:none}}
   nav a:hover{color:var(--ink)}
   .bagbtn{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--ink);background:transparent;border-radius:999px;padding:9px 15px;font-weight:700;font-size:13.5px;transition:background .25s,color .25s}
   .bagbtn:hover{background:var(--ink);color:var(--ivory)}
