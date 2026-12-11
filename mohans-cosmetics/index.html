@@ -71,6 +71,20 @@
   .hero p{font-size:18px;color:var(--muted);max-width:42ch;margin:24px 0 0;opacity:0;animation:fade .9s .6s forwards}
   .acts{display:flex;align-items:center;gap:24px;flex-wrap:wrap;margin-top:30px;opacity:0;animation:fade .9s .75s forwards}
   @keyframes fade{to{opacity:1}}
+  /* drifting beauty line drawings and sparkles behind the hero */
+  .hero>.wrap{position:relative;z-index:2}
+  .fx{position:absolute;inset:0;z-index:1;pointer-events:none;overflow:hidden}
+  .fl{position:absolute;bottom:-90px;fill:none;stroke-linecap:round;stroke-linejoin:round;animation:flrise linear infinite;will-change:transform}
+  .fl svg{display:block;width:100%;height:100%;animation:sway ease-in-out infinite alternate}
+  @keyframes flrise{from{transform:translateY(0)}to{transform:translateY(calc(-100vh - 260px))}}
+  @keyframes sway{from{transform:translateX(-16px) rotate(-14deg)}to{transform:translateX(16px) rotate(14deg)}}
+  .spark{position:absolute;width:14px;height:14px;animation:twinkle ease-in-out infinite}
+  .spark::before,.spark::after{content:"";position:absolute;left:50%;top:50%;background:var(--pink);border-radius:2px;transform:translate(-50%,-50%)}
+  .spark.g::before,.spark.g::after{background:var(--gold)}
+  .spark::before{width:2px;height:100%}
+  .spark::after{width:100%;height:2px}
+  @keyframes twinkle{0%,100%{opacity:0;transform:scale(.3) rotate(0)}50%{opacity:.8;transform:scale(1) rotate(45deg)}}
+  .shelves{transition:transform .8s var(--ease);transform-style:preserve-3d}
   .shelves{position:relative;padding:10px 0}
   .shelf{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-items:end;padding:0 10px 12px;border-bottom:2px solid var(--gold);position:relative;margin-bottom:28px}
   .shelf::after{content:"";position:absolute;left:0;right:0;bottom:-10px;height:8px;background:linear-gradient(rgba(184,145,58,.25),transparent)}
@@ -263,6 +277,7 @@
     .hero p,.acts,.item,.crown{opacity:1;transform:none}
     .neg path,.crown path{stroke-dashoffset:0}
     .rv{opacity:1;transform:none}
+    .fx{display:none}
   }
 </style>
 </head>
@@ -427,6 +442,43 @@
   [[S1,'shelf1'],[S2,'shelf2']].forEach(function(s,si){s[0].forEach(function(id,i){var x=byId[id],el=document.createElement('div');el.className='item';el.style.animationDelay=(.3+si*.25+i*.1)+'s';
     el.innerHTML='<div class="ph"><img src="img/'+id+'.jpg" alt="'+x.b+' '+x.n+'"></div><span class="tag">'+fmt(x.p)+'</span>';$(s[1]).appendChild(el)})});
   if(!reduced){var items=[].slice.call(document.querySelectorAll('.item')),k=0;setInterval(function(){items.forEach(function(e){e.classList.remove('show')});items[k%items.length].classList.add('show');k++},2200)}
+
+  /* drifting beauty line drawings, sparkles, and the shelves tilting toward the pointer */
+  if(!reduced){
+    var hero=document.querySelector('.hero'), fx=document.createElement('div'); fx.className='fx'; fx.setAttribute('aria-hidden','true');
+    var ICONS=[
+      '<path d="M24 58h16V30H24z"/><path d="M26 30v-8h12v8"/><path d="M28 22V10l8-5v17"/>',
+      '<circle cx="32" cy="36" r="20"/><circle cx="32" cy="36" r="13"/><path d="M14 26c4-9 32-9 36 0"/>',
+      '<path d="M30 60l3-30h-2"/><path d="M33 30c-9-4-11-14-6-22 6 2 12 12 6 22z"/>',
+      '<rect x="20" y="32" width="24" height="26" rx="5"/><path d="M26 32v-6h12v6"/><path d="M29 26V8h6v18"/>',
+      '<path d="M26 58h12c3 0 4-2 4-4V34c0-2-1-4-4-4H26c-3 0-4 2-4 4v20c0 2 1 4 4 4z"/><path d="M28 30v-6h8v6"/><path d="M30 24V14c0-3 4-3 4 0v10"/>',
+      '<path d="M8 46L12 18l10 14 10-22 10 22 10-14 4 28z"/><path d="M12 52h40"/>'
+    ];
+    var narrow=innerWidth<700, N=narrow?8:15;
+    for(var i=0;i<N;i++){
+      var sz=narrow?32+Math.random()*20:38+Math.random()*40, pk=i%3===0;
+      var w=document.createElement('div'); w.className='fl';
+      w.style.left=(Math.random()*96)+'%'; w.style.width=w.style.height=sz+'px';
+      w.style.stroke=pk?'#E3007B':'#141015'; w.style.opacity=pk?.4:.2; w.style.strokeWidth=(2.3-sz/80)+'';
+      w.style.animationDuration=(18+Math.random()*16)+'s'; w.style.animationDelay=(-Math.random()*30)+'s';
+      w.innerHTML='<svg viewBox="0 0 64 64" style="animation-duration:'+(3+Math.random()*3)+'s">'+ICONS[i%ICONS.length]+'</svg>';
+      fx.appendChild(w);
+    }
+    for(var j=0;j<(narrow?7:12);j++){
+      var sp=document.createElement('i'); sp.className='spark'+(j%3===0?' g':'');
+      sp.style.left=(4+Math.random()*92)+'%'; sp.style.top=(6+Math.random()*86)+'%';
+      var kk=.6+Math.random()*.9; sp.style.width=sp.style.height=(14*kk)+'px';
+      sp.style.animationDuration=(2.4+Math.random()*2.6)+'s'; sp.style.animationDelay=(-Math.random()*4)+'s';
+      fx.appendChild(sp);
+    }
+    hero.insertBefore(fx,hero.firstChild);
+    if(matchMedia('(pointer:fine)').matches){
+      var shv=document.querySelector('.shelves');
+      hero.addEventListener('pointermove',function(e){var r=hero.getBoundingClientRect(),px=(e.clientX-r.left)/r.width-.5,py=(e.clientY-r.top)/r.height-.5;
+        shv.style.transform='perspective(1000px) rotateY('+(px*10)+'deg) rotateX('+(-py*7)+'deg)'});
+      hero.addEventListener('pointerleave',function(){shv.style.transform=''});
+    }
+  }
 
   /* routine builder */
   var ST=[['cleanse','Cleanse','Wash away the day'],['tone','Tone','Prep the skin'],['serum','Serum','Treat what you want to change'],['moist','Moisturise','Lock it all in'],['protect','Protect','Every morning, sun cream']];
